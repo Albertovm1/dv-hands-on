@@ -206,6 +206,8 @@
 /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/env/refmods/spi_refmod/spi_refmod_dpi.sv
 /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/env/scoreboard/minisoc_scoreboard.sv
 /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/env/scoreboard/minisoc_scoreboard_pkg.sv
+/home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/env/virtual_sequencer/minisoc_virtual_sequencer.sv
+/home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/env/virtual_sequencer/minisoc_virtual_sequencer_pkg.sv
 /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/minisoc_top_tb.sv
 /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/sequences/clk/clk_sequence.sv
 /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/sequences/mem/mem_sequence_basic.sv
@@ -215,11 +217,10 @@
 /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/sequences/mem/mem_sequence_overwrite.sv
 /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/sequences/mem/mem_sequence_random.sv
 /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/sequences/rst/rst_sequence_base.sv
-/home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/sequences/rst/rst_sequence_long.sv
-/home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/sequences/rst/rst_sequence_medium.sv
 /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/sequences/rst/rst_sequence_multiple.sv
-/home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/sequences/rst/rst_sequence_short.sv
 /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/sequences/spi/spi_sequence_basic.sv
+/home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/sequences/virtual/minisoc_virtual_sequence_basic.sv
+/home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/sequences/virtual/minisoc_virtual_sequence_pkg.sv
 /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/tests/minisoc_smoke_test.sv
 /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/tests/minisoc_test_pkg.sv
 /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/tb/top_assertions.sv

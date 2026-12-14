@@ -10,6 +10,8 @@ package minisoc_test_pkg;
     import spi_agent_pkg::*;
 
     import minisoc_env_pkg::*;
+    import minisoc_virtual_sequence_pkg::*;
+
 
     `include "uvm_macros.svh"
     `include "minisoc_smoke_test.sv"

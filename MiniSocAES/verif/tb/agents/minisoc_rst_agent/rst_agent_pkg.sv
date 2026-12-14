@@ -13,9 +13,6 @@ package rst_agent_pkg;
     `include "rst_monitor.sv"
     `include "rst_agent.sv"
     `include "rst_sequence_base.sv"
-    `include "rst_sequence_short.sv"
-    `include "rst_sequence_medium.sv"
-    `include "rst_sequence_long.sv"
     `include "rst_sequence_multiple.sv"
 
 endpackage

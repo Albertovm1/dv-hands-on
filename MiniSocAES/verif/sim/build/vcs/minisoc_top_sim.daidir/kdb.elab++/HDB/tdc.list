@@ -42,6 +42,8 @@
 ../tb/env/refmods/spi_refmod/spi_refmod_dpi.sv
 ../tb/env/scoreboard/minisoc_scoreboard.sv
 ../tb/env/scoreboard/minisoc_scoreboard_pkg.sv
+../tb/env/virtual_sequencer/minisoc_virtual_sequencer.sv
+../tb/env/virtual_sequencer/minisoc_virtual_sequencer_pkg.sv
 ../tb/minisoc_top_tb.sv
 ../tb/sequences/clk/clk_sequence.sv
 ../tb/sequences/mem/mem_sequence_basic.sv
@@ -51,11 +53,10 @@
 ../tb/sequences/mem/mem_sequence_overwrite.sv
 ../tb/sequences/mem/mem_sequence_random.sv
 ../tb/sequences/rst/rst_sequence_base.sv
-../tb/sequences/rst/rst_sequence_long.sv
-../tb/sequences/rst/rst_sequence_medium.sv
 ../tb/sequences/rst/rst_sequence_multiple.sv
-../tb/sequences/rst/rst_sequence_short.sv
 ../tb/sequences/spi/spi_sequence_basic.sv
+../tb/sequences/virtual/minisoc_virtual_sequence_basic.sv
+../tb/sequences/virtual/minisoc_virtual_sequence_pkg.sv
 ../tb/tests/minisoc_smoke_test.sv
 ../tb/tests/minisoc_test_pkg.sv
 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_barrier.svh

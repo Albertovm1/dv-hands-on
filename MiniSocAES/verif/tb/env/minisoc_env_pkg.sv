@@ -14,6 +14,8 @@ package minisoc_env_pkg;
     import mem_agent_pkg::*;
     import spi_agent_pkg::*;
 
+    import minisoc_virtual_sequencer_pkg::*;
+
     import minisoc_scoreboard_pkg::*;
     import minisoc_coverage_pkg::*;
 

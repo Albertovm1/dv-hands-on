@@ -5,7 +5,7 @@ class clk_agent extends uvm_agent;
 
     `uvm_component_utils(clk_agent)
 
-    clk_sequencer sequencer;
+    clk_sequencer #(clk_seq_item) sequencer;
     clk_driver driver;
     clk_monitor monitor;
 
@@ -18,7 +18,7 @@ class clk_agent extends uvm_agent;
 
         monitor = clk_monitor::type_id::create("monitor", this);
         driver = clk_driver::type_id::create("driver", this);
-        sequencer = clk_sequencer::type_id::create("sequencer", this);
+        sequencer = clk_sequencer #(clk_seq_item)::type_id::create("sequencer", this);
 
     endfunction
 

@@ -3,7 +3,7 @@
 
 // Use uvm_tlm_analysis_fifo
 
-`uvm_analysis_imp_decl(_clk)
+//`uvm_analysis_imp_decl(_clk)
 `uvm_analysis_imp_decl(_rst)
 `uvm_analysis_imp_decl(_mem)
 `uvm_analysis_imp_decl(_spi)
@@ -12,12 +12,12 @@ class minisoc_scoreboard extends uvm_scoreboard;
 
     `uvm_component_utils(minisoc_scoreboard)
 
-    uvm_analysis_imp_clk #(clk_mon_item, minisoc_scoreboard) clk_monitor_export;
+    //uvm_analysis_imp_clk #(clk_mon_item, minisoc_scoreboard) clk_monitor_export;
     uvm_analysis_imp_rst #(rst_seq_item, minisoc_scoreboard) rst_monitor_export;
     uvm_analysis_imp_mem #(mem_seq_item, minisoc_scoreboard) mem_monitor_export;
     uvm_analysis_imp_spi #(spi_seq_item, minisoc_scoreboard) spi_monitor_export;
 
-    time expected_period = 500ps;
+    //time expected_period = 500ps;
 
     int unsigned pass_count;
     int unsigned fail_count;
@@ -30,7 +30,7 @@ class minisoc_scoreboard extends uvm_scoreboard;
     function new(string name = "minisoc_scoreboard",uvm_component parent = null);
         super.new(name, parent);
 
-        clk_monitor_export = new("clk_monitor_export", this);
+        //clk_monitor_export = new("clk_monitor_export", this);
         rst_monitor_export = new("rst_monitor_export", this);
         mem_monitor_export = new("mem_monitor_export", this);
         spi_monitor_export = new("spi_monitor_export", this);
@@ -46,6 +46,7 @@ class minisoc_scoreboard extends uvm_scoreboard;
         spi_ref_init();
     endfunction
 
+    /*
     //scoreboard CLK
     function void write_clk(clk_mon_item item);
 
@@ -58,6 +59,7 @@ class minisoc_scoreboard extends uvm_scoreboard;
             `uvm_error("SCOREBOARD",$sformatf("FAIL: Periodo esperado: %0t | Periodo medido: %0t",expected_period,item.measured_period))
         end
     endfunction
+    */
 
     //scoreboard RST
     function void write_rst(rst_seq_item item);

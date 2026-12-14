@@ -145,3 +145,22 @@
   CREATE_STREAM @0 {NAME:clk_seq T:Transactions SCOPE:uvm_test_top.env.clk_agent.sequencer STREAM:1335}
   CREATE_STREAM @1140000 {NAME:mem_seq T:Transactions SCOPE:uvm_test_top.env.mem_agent.sequencer STREAM:10627}
   CREATE_STREAM @1160000 {NAME:spi_seq T:Transactions SCOPE:uvm_test_top.env.spi_agent.sequencer STREAM:10815}
+  CREATE_STREAM @0 {NAME:rst_seq T:Transactions SCOPE:uvm_test_top.env.rst_agent.sequencer STREAM:1312}
+  CREATE_STREAM @0 {NAME:clk_seq T:Transactions SCOPE:uvm_test_top.env.clk_agent.sequencer STREAM:1315}
+  CREATE_STREAM @1140000 {NAME:mem_seq T:Transactions SCOPE:uvm_test_top.env.mem_agent.sequencer STREAM:10607}
+  CREATE_STREAM @1160000 {NAME:spi_seq T:Transactions SCOPE:uvm_test_top.env.spi_agent.sequencer STREAM:10795}
+  CREATE_STREAM @0 {NAME:vseq T:Transactions SCOPE:uvm_test_top.env.m_virtual_sequencer STREAM:1449}
+  CREATE_STREAM @0 {NAME:clk_seq T:Transactions SCOPE:uvm_test_top.env.clk_agent.sequencer STREAM:1476}
+  CREATE_STREAM @0 {NAME:rst_seq T:Transactions SCOPE:uvm_test_top.env.rst_agent.sequencer STREAM:1501}
+  CREATE_STREAM @1140000 {NAME:mem_seq T:Transactions SCOPE:uvm_test_top.env.mem_agent.sequencer STREAM:10777}
+  CREATE_STREAM @1160000 {NAME:spi_seq T:Transactions SCOPE:uvm_test_top.env.spi_agent.sequencer STREAM:10959}
+  CREATE_STREAM @0 {NAME:vseq T:Transactions SCOPE:uvm_test_top.env.m_virtual_sequencer STREAM:1449}
+  CREATE_STREAM @0 {NAME:clk_seq T:Transactions SCOPE:uvm_test_top.env.clk_agent.sequencer STREAM:1476}
+  CREATE_STREAM @0 {NAME:rst_seq T:Transactions SCOPE:uvm_test_top.env.rst_agent.sequencer STREAM:1501}
+  CREATE_STREAM @1140000 {NAME:mem_seq T:Transactions SCOPE:uvm_test_top.env.mem_agent.sequencer STREAM:10777}
+  CREATE_STREAM @1160000 {NAME:spi_seq T:Transactions SCOPE:uvm_test_top.env.spi_agent.sequencer STREAM:10959}
+  CREATE_STREAM @0 {NAME:vseq T:Transactions SCOPE:uvm_test_top.env.m_virtual_sequencer STREAM:1451}
+  CREATE_STREAM @0 {NAME:clk_seq T:Transactions SCOPE:uvm_test_top.env.clk_agent.sequencer STREAM:1480}
+  CREATE_STREAM @0 {NAME:rst_seq T:Transactions SCOPE:uvm_test_top.env.rst_agent.sequencer STREAM:1505}
+  CREATE_STREAM @1140000 {NAME:mem_seq T:Transactions SCOPE:uvm_test_top.env.mem_agent.sequencer STREAM:10781}
+  CREATE_STREAM @1160000 {NAME:spi_seq T:Transactions SCOPE:uvm_test_top.env.spi_agent.sequencer STREAM:10963}

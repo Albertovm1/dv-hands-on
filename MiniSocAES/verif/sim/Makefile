@@ -41,7 +41,9 @@ INC_DIRS = +incdir+$(TB_DIR)/agents/minisoc_clk_agent \
            +incdir+$(TB_DIR)/sequences/rst \
            +incdir+$(TB_DIR)/sequences/mem \
            +incdir+$(TB_DIR)/sequences/spi \
+           +incdir+$(TB_DIR)/sequences/virtual \
            +incdir+$(TB_DIR)/env \
+           +incdir+$(TB_DIR)/env/virtual_sequencer \
            +incdir+$(TB_DIR)/env/scoreboard \
            +incdir+$(TB_DIR)/env/coverage \
            +incdir+$(TB_DIR)/tests
@@ -70,7 +72,9 @@ TB_FILES = \
     $(SPI_DPI_SV_FILE) \
     $(TB_DIR)/env/scoreboard/minisoc_scoreboard_pkg.sv \
     $(TB_DIR)/env/coverage/minisoc_coverage_pkg.sv \
+    $(TB_DIR)/env/virtual_sequencer/minisoc_virtual_sequencer_pkg.sv \
     $(TB_DIR)/env/minisoc_env_pkg.sv \
+    $(TB_DIR)/sequences/virtual/minisoc_virtual_sequence_pkg.sv \
     $(TB_DIR)/tests/minisoc_test_pkg.sv
 
 #

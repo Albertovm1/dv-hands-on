@@ -13,7 +13,7 @@ package minisoc_scoreboard_pkg;
     import spi_refmod_dpi_pkg::*;
 
 
-    import clk_agent_pkg::*;
+    //import clk_agent_pkg::*;
     import rst_agent_pkg::*;
     import mem_agent_pkg::*;
     import spi_agent_pkg::*;

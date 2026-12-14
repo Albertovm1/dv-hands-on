@@ -5,7 +5,7 @@ class rst_agent extends uvm_agent;
 
     `uvm_component_utils(rst_agent)
 
-    rst_sequencer sequencer;
+    rst_sequencer #(rst_seq_item) sequencer;
     rst_driver    driver;
     rst_monitor   monitor;
 
@@ -19,7 +19,7 @@ class rst_agent extends uvm_agent;
         monitor = rst_monitor::type_id::create("monitor", this);
 
         if (get_is_active() == UVM_ACTIVE) begin
-            sequencer = rst_sequencer::type_id::create("sequencer", this);
+            sequencer = rst_sequencer #(rst_seq_item)::type_id::create("sequencer", this);
             driver = rst_driver::type_id::create("driver", this);
         end
     endfunction

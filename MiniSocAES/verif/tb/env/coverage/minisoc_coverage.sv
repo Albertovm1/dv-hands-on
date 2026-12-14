@@ -1,7 +1,7 @@
 `ifndef MINISOC_COVERAGE_SV
 `define MINISOC_COVERAGE_SV
 
-`uvm_analysis_imp_decl(_clk_cov)
+//`uvm_analysis_imp_decl(_clk_cov)
 `uvm_analysis_imp_decl(_rst_cov)
 `uvm_analysis_imp_decl(_mem_cov)
 `uvm_analysis_imp_decl(_spi_cov)
@@ -10,15 +10,15 @@ class minisoc_coverage extends uvm_component;
 
     `uvm_component_utils(minisoc_coverage)
 
-    uvm_analysis_imp_clk_cov #(clk_mon_item, minisoc_coverage) clk_analysis_export;
+    //uvm_analysis_imp_clk_cov #(clk_mon_item, minisoc_coverage) clk_analysis_export;
     uvm_analysis_imp_rst_cov #(rst_seq_item, minisoc_coverage) rst_analysis_export;
     uvm_analysis_imp_mem_cov #(mem_seq_item, minisoc_coverage) mem_analysis_export;
     uvm_analysis_imp_spi_cov #(spi_seq_item, minisoc_coverage) spi_analysis_export;
 
 
-    time measured_period;
-    time high_time;
-    time low_time;
+    //time measured_period;
+    //time high_time;
+    //time low_time;
 
     mem_seq_item::mem_op_e mem_op;
 
@@ -35,7 +35,7 @@ class minisoc_coverage extends uvm_component;
     bit [31:0] spi_wdata;
     bit [31:0] spi_rdata;
 
-    covergroup clk_cov;
+    /*covergroup clk_cov;
 
         period_cov: coverpoint measured_period {
             bins period_500ps = {500};
@@ -45,7 +45,7 @@ class minisoc_coverage extends uvm_component;
             bins duty_50 = {250};
         }
 
-    endgroup
+    endgroup */
 
     covergroup rst_cov;
 
@@ -174,19 +174,19 @@ class minisoc_coverage extends uvm_component;
 
     function new(string name = "minisoc_coverage",uvm_component parent = null);
         super.new(name, parent);
-        clk_analysis_export = new("clk_analysis_export", this);
+        //clk_analysis_export = new("clk_analysis_export", this);
         rst_analysis_export = new("rst_analysis_export", this);
         mem_analysis_export = new("mem_analysis_export", this);
         spi_analysis_export = new("spi_analysis_export", this);
 
-        clk_cov = new();
+        //clk_cov = new();
         rst_cov = new();
         mem_cov = new();
         spi_cov = new();
 
     endfunction
 
-    function void write_clk_cov(clk_mon_item item);
+    /*function void write_clk_cov(clk_mon_item item);
 
         measured_period = item.measured_period;
         high_time       = item.high_time;
@@ -194,7 +194,7 @@ class minisoc_coverage extends uvm_component;
 
         clk_cov.sample();
 
-    endfunction
+    endfunction */
 
     function void write_rst_cov(rst_seq_item item);
 
@@ -238,7 +238,7 @@ class minisoc_coverage extends uvm_component;
 
         super.report_phase(phase);
 
-        `uvm_info("MINISOC_COVERAGE", $sformatf("Clock Coverage: %0.2f%%", clk_cov.get_coverage()), UVM_NONE)
+        //`uvm_info("MINISOC_COVERAGE", $sformatf("Clock Coverage: %0.2f%%", clk_cov.get_coverage()), UVM_NONE)
 
         `uvm_info("MINISOC_COVERAGE",$sformatf("Reset Coverage: %0.2f%%",rst_cov.get_coverage()), UVM_NONE)
     

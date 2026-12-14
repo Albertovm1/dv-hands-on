@@ -5,7 +5,7 @@ class spi_agent extends uvm_agent;
 
     `uvm_component_utils(spi_agent)
 
-    spi_sequencer sequencer;
+    spi_sequencer #(spi_seq_item) sequencer;
     spi_driver    driver;
     spi_monitor   monitor;
 
@@ -15,7 +15,7 @@ class spi_agent extends uvm_agent;
 
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
-        sequencer = spi_sequencer::type_id::create("sequencer", this);
+        sequencer = spi_sequencer #(spi_seq_item)::type_id::create("sequencer", this);
         driver    = spi_driver::type_id::create("driver", this);
         monitor   = spi_monitor::type_id::create("monitor", this);
     endfunction
