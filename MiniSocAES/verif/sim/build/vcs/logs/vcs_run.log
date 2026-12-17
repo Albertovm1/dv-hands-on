@@ -1,7 +1,7 @@
-Command: /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/sim/./build/vcs/minisoc_top_sim +ntb_random_seed=random +UVM_TESTNAME=minisoc_smoke_test -l build/vcs/logs/vcs_run.log
+Command: /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/sim/./build/vcs/minisoc_top_sim +ntb_random_seed=random +UVM_TESTNAME=minisoc_aes_basic_test -l build/vcs/logs/vcs_run.log
 Chronologic VCS simulator copyright 1991-2025
 Contains Synopsys proprietary information.
-Compiler version X-2025.06-SP2_Full64; Runtime version X-2025.06-SP2_Full64;  Dec 14 10:47 2026
+Compiler version X-2025.06-SP2_Full64; Runtime version X-2025.06-SP2_Full64;  Dec 17 14:33 2026
 
 Warning-[INV-RANDSEED-VAL] Invalid random seed value
   Invalid random seed value passed through command line or environment 
@@ -29,7 +29,7 @@ UVM-1.2.Synopsys
 
       (Specify +UVM_NO_RELNOTES to turn off this notice)
 
-UVM_INFO @ 0: reporter [RNTST] Running test minisoc_smoke_test...
+UVM_INFO @ 0: reporter [RNTST] Running test minisoc_aes_basic_test...
 *Verdi* Loading libsscore_vcs202506.so
 FSDB Dumper for VCS, Release Verdi_X-2025.06-SP2, Linux x86_64/64bit, 11/27/2025
 (C) 1996 - 2025 by Synopsys, Inc.
@@ -39,50 +39,102 @@ FSDB Dumper for VCS, Release Verdi_X-2025.06-SP2, Linux x86_64/64bit, 11/27/2025
 *Verdi* : Begin traversing the MDAs, layer (0).
 *Verdi* : Enable +mda and +packedmda dumping.
 *Verdi* : End of traversing the MDAs.
-UVM_INFO ../tb/tests/minisoc_smoke_test.sv(19) @ 0: uvm_test_top [SMOKE_TEST] Building MiniSoC environment
 UVM_INFO ../tb/env/virtual_sequencer/minisoc_virtual_sequencer.sv(45) @ 0: uvm_test_top.env.m_virtual_sequencer [VIRTUAL_SQR] Virtual Sequencer created!
 UVM_INFO ../tb/agents/minisoc_clk_agent/clk_agent.sv(28) @ 0: uvm_test_top.env.clk_agent [CLK_MONITOR] Clock Monitor connected!
-UVM_INFO ../tb/tests/minisoc_smoke_test.sv(58) @ 0: uvm_test_top [SMOKE_TEST] Environment, Clock Agent and Reset Agent created successfully
-UVM_INFO ../tb/tests/minisoc_smoke_test.sv(65) @ 0: uvm_test_top [SMOKE_TEST] Starting MiniSoC smoke test
-UVM_INFO ../tb/sequences/virtual/minisoc_virtual_sequence_basic.sv(28) @ 0: uvm_test_top.env.m_virtual_sequencer@@vseq [VIRTUAL_SEQ] Virtual Sequence started!
-UVM_INFO ../tb/agents/minisoc_rst_agent/rst_monitor.sv(41) @ 0: uvm_test_top.env.rst_agent.monitor [RST_MON] Reset deasserted
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(79) @ 0: uvm_test_top.env.scoreboard [SCOREBOARD] Reset DEASSERTED: rst_n = 1
+UVM_INFO ../tb/tests/minisoc_aes_basic_test.sv(43) @ 0: uvm_test_top [MINISOC_AES_TEST] Starting MiniSoC AES basic test
+UVM_INFO ../tb/sequences/virtual/minisoc_virtual_aes_sequence_basic.sv(19) @ 0: uvm_test_top.env.m_virtual_sequencer@@virtual_aes_seq [MINISOC_VIRTUAL_AES] Starting MiniSoC AES basic test
 UVM_INFO ../tb/sequences/rst/rst_sequence_multiple.sv(14) @ 0: uvm_test_top.env.rst_agent.sequencer@@rst_seq [RST_MULTIPLE] Starting multiple reset sequence
+UVM_INFO ../tb/agents/minisoc_rst_agent/rst_monitor.sv(41) @ 0: uvm_test_top.env.rst_agent.monitor [RST_MON] Reset deasserted
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_driver.sv(26) @ 0: uvm_test_top.env.rst_agent.driver [RST_DRV] Reset asserted
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_monitor.sv(37) @ 0: uvm_test_top.env.rst_agent.monitor [RST_MON] Reset asserted
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(71) @ 0: uvm_test_top.env.scoreboard [SCOREBOARD] Reset ASSERTED: rst_n = 0
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_driver.sv(36) @ 10000: uvm_test_top.env.rst_agent.driver [RST_DRV] Reset deasserted
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_monitor.sv(41) @ 10000: uvm_test_top.env.rst_agent.monitor [RST_MON] Reset deasserted
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(79) @ 10000: uvm_test_top.env.scoreboard [SCOREBOARD] Reset DEASSERTED: rst_n = 1
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_driver.sv(26) @ 20000: uvm_test_top.env.rst_agent.driver [RST_DRV] Reset asserted
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_monitor.sv(37) @ 20000: uvm_test_top.env.rst_agent.monitor [RST_MON] Reset asserted
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(71) @ 20000: uvm_test_top.env.scoreboard [SCOREBOARD] Reset ASSERTED: rst_n = 0
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_driver.sv(36) @ 120000: uvm_test_top.env.rst_agent.driver [RST_DRV] Reset deasserted
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_monitor.sv(41) @ 120000: uvm_test_top.env.rst_agent.monitor [RST_MON] Reset deasserted
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(79) @ 120000: uvm_test_top.env.scoreboard [SCOREBOARD] Reset DEASSERTED: rst_n = 1
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_driver.sv(26) @ 130000: uvm_test_top.env.rst_agent.driver [RST_DRV] Reset asserted
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_monitor.sv(37) @ 130000: uvm_test_top.env.rst_agent.monitor [RST_MON] Reset asserted
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(71) @ 130000: uvm_test_top.env.scoreboard [SCOREBOARD] Reset ASSERTED: rst_n = 0
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_driver.sv(36) @ 1130000: uvm_test_top.env.rst_agent.driver [RST_DRV] Reset deasserted
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_monitor.sv(41) @ 1130000: uvm_test_top.env.rst_agent.monitor [RST_MON] Reset deasserted
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(79) @ 1130000: uvm_test_top.env.scoreboard [SCOREBOARD] Reset DEASSERTED: rst_n = 1
 UVM_INFO ../tb/sequences/rst/rst_sequence_multiple.sv(25) @ 1140000: uvm_test_top.env.rst_agent.sequencer@@rst_seq [RST_MULTIPLE] Multiple reset sequence completed
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(100) @ 1145000: uvm_test_top.env.scoreboard [MEM_SCOREBOARD] WRITE: addr=0xf data=0x78
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(124) @ 1160000: uvm_test_top.env.scoreboard [MEM_SCOREBOARD] READ PASS: addr=0xf expected=0x78 actual=0x78
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(157) @ 2760000: uvm_test_top.env.scoreboard [SPI_SCOREBOARD] WRITE: addr=0x5 data=0x12345678
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(172) @ 6080000: uvm_test_top.env.scoreboard [SPI_SCOREBOARD] READ PASS: addr=0x5 expected=0x12345678 actual=0x12345678
-UVM_INFO ../tb/sequences/spi/spi_sequence_basic.sv(48) @ 6140000: uvm_test_top.env.spi_agent.sequencer@@spi_seq [SPI_SEQUENCE] SPI READ PASS
-UVM_INFO ../tb/tests/minisoc_smoke_test.sv(72) @ 6140000: uvm_test_top [SMOKE_TEST] MiniSoC smoke test completed
-UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 6140000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO ../tb/env/coverage/minisoc_coverage.sv(243) @ 6140000: uvm_test_top.env.coverage [MINISOC_COVERAGE] Reset Coverage: 100.00%
-UVM_INFO ../tb/env/coverage/minisoc_coverage.sv(245) @ 6140000: uvm_test_top.env.coverage [MINISOC_COVERAGE] Memory Coverage: 41.67%
-UVM_INFO ../tb/env/coverage/minisoc_coverage.sv(247) @ 6140000: uvm_test_top.env.coverage [MINISOC_COVERAGE] SPI Coverage: 41.67%
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(209) @ 6140000: uvm_test_top.env.scoreboard [MINISOC_SCOREBOARD] ============== SCOREBOARD ==============
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(211) @ 6140000: uvm_test_top.env.scoreboard [MINISOC_SCOREBOARD] Total checks: 2
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(213) @ 6140000: uvm_test_top.env.scoreboard [MINISOC_SCOREBOARD] PASS: 2
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(215) @ 6140000: uvm_test_top.env.scoreboard [MINISOC_SCOREBOARD] FAIL: 0
-UVM_INFO ../tb/env/scoreboard/minisoc_scoreboard.sv(217) @ 6140000: uvm_test_top.env.scoreboard [MINISOC_SCOREBOARD] ========================================
-UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 6140000: reporter [UVM/REPORT/CATCHER] 
+UVM_INFO ../tb/sequences/virtual/minisoc_virtual_aes_sequence_basic.sv(45) @ 1140000: uvm_test_top.env.m_virtual_sequencer@@virtual_aes_seq [MINISOC_VIRTUAL_AES] Starting AES basic sequence
+UVM_INFO ../tb/sequences/clk/../aes/aes_sequence_basic.sv(30) @ 1140000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_SEQ] Preparing input memory data
+UVM_INFO ../tb/env/aes_refmod.sv(196) @ 1145000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM WRITE | ADDR=000 | DATA=00000078
+UVM_INFO ../tb/env/aes_refmod.sv(196) @ 1155000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM WRITE | ADDR=001 | DATA=00000000
+UVM_INFO ../tb/env/aes_refmod.sv(196) @ 1165000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM WRITE | ADDR=002 | DATA=00000000
+UVM_INFO ../tb/env/aes_refmod.sv(196) @ 1175000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM WRITE | ADDR=003 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 1190000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=000 | DATA=00000078
+UVM_INFO ../tb/env/aes_refmod.sv(207) @ 1190000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=000 | DATA=00000078
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 1200000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=001 | DATA=00000000
+UVM_INFO ../tb/env/aes_refmod.sv(207) @ 1200000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=001 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 1210000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=002 | DATA=00000000
+UVM_INFO ../tb/env/aes_refmod.sv(207) @ 1210000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=002 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 1220000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=003 | DATA=00000000
+UVM_INFO ../tb/env/aes_refmod.sv(207) @ 1220000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=003 | DATA=00000000
+UVM_INFO ../tb/sequences/clk/../aes/aes_sequence_basic.sv(42) @ 1220000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_SEQ] Writing AES key
+UVM_INFO ../tb/env/aes_refmod.sv(93) @ 2820000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=00 | DATA=00010203
+UVM_INFO ../tb/env/aes_refmod.sv(155) @ 2820000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 00010203000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(159) @ 2820000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(93) @ 4480000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=01 | DATA=04050607
+UVM_INFO ../tb/env/aes_refmod.sv(155) @ 4480000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 00010203040506070000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(159) @ 4480000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(93) @ 6140000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=02 | DATA=08090a0b
+UVM_INFO ../tb/env/aes_refmod.sv(155) @ 6140000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b00000000
+UVM_INFO ../tb/env/aes_refmod.sv(159) @ 6140000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(93) @ 7800000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=03 | DATA=0c0d0e0f
+UVM_INFO ../tb/env/aes_refmod.sv(155) @ 7800000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b0c0d0e0f
+UVM_INFO ../tb/env/aes_refmod.sv(159) @ 7800000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(93) @ 9460000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=0a | DATA=00000001
+UVM_INFO ../tb/env/aes_refmod.sv(124) @ 9460000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] NUM_BLOCKS = 1
+UVM_INFO ../tb/env/aes_refmod.sv(155) @ 9460000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b0c0d0e0f
+UVM_INFO ../tb/env/aes_refmod.sv(159) @ 9460000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(93) @ 11120000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=0b | DATA=00000000
+UVM_INFO ../tb/env/aes_refmod.sv(138) @ 11120000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] AES_CONTROL = 00000000
+UVM_INFO ../tb/env/aes_refmod.sv(155) @ 11120000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b0c0d0e0f
+UVM_INFO ../tb/env/aes_refmod.sv(159) @ 11120000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(93) @ 12780000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=0e | DATA=00000002
+UVM_INFO ../tb/env/aes_refmod.sv(155) @ 12780000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b0c0d0e0f
+UVM_INFO ../tb/env/aes_refmod.sv(159) @ 12780000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
+UVM_INFO ../tb/sequences/clk/../aes/aes_sequence_basic.sv(107) @ 12840000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_SEQ] Waiting for PLL lock
+UVM_INFO ../tb/env/aes_refmod.sv(166) @ 16100000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI READ | ADDR=0f | DATA=00000001
+UVM_INFO ../tb/env/aes_refmod.sv(93) @ 17760000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=0e | DATA=00000003
+UVM_INFO ../tb/env/aes_refmod.sv(155) @ 17760000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b0c0d0e0f
+UVM_INFO ../tb/env/aes_refmod.sv(159) @ 17760000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
+UVM_INFO ../tb/sequences/clk/../aes/aes_sequence_basic.sv(151) @ 17820000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_SEQ] Starting AES operation
+UVM_INFO ../tb/env/aes_refmod.sv(93) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=0b | DATA=00000001
+UVM_INFO ../tb/env/aes_refmod.sv(138) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] AES_CONTROL = 00000001
+UVM_INFO ../tb/env/aes_refmod.sv(231) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] START RECEIVED - PROCESSING AES OPERATION
+UVM_INFO ../tb/env/aes_refmod.sv(281) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] KEY        = 000102030405060708090a0b0c0d0e0f
+UVM_INFO ../tb/env/aes_refmod.sv(285) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] IV         = 00000000000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(289) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] COUNTER    = 0000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(293) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] NUM_BLOCKS = 1
+UVM_INFO ../tb/env/aes_refmod.sv(297) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MODE       = 0
+UVM_INFO ../tb/env/aes_refmod.sv(301) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] DECRYPT    = 0
+UVM_INFO ../tb/env/aes_refmod.sv(341) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] BLOCK 0 INPUT = 00000078000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(368) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] BLOCK 0 EXPECTED OUTPUT = 19ca1e06fa1f47b207d069c321450b92
+UVM_INFO ../tb/env/aes_refmod.sv(437) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] BLOCK 0 NEXT STATE = 00000000000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(450) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] AES REFERENCE MODEL COMPLETED: 1 BLOCK(S) PROCESSED
+UVM_INFO ../tb/env/aes_refmod.sv(155) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b0c0d0e0f
+UVM_INFO ../tb/env/aes_refmod.sv(159) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(166) @ 22740000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI READ | ADDR=0c | DATA=0000000a
+UVM_INFO ../tb/env/aes_refmod.sv(93) @ 24400000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=0e | DATA=00000002
+UVM_INFO ../tb/env/aes_refmod.sv(155) @ 24400000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b0c0d0e0f
+UVM_INFO ../tb/env/aes_refmod.sv(159) @ 24400000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
+UVM_INFO ../tb/sequences/clk/../aes/aes_sequence_basic.sv(218) @ 24460000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_SEQ] Reading AES output from memory
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 24470000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=000 | DATA=19ca1e06
+UVM_INFO ../tb/env/aes_refmod.sv(207) @ 24470000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=000 | DATA=19ca1e06
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 24480000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=001 | DATA=fa1f47b2
+UVM_INFO ../tb/env/aes_refmod.sv(207) @ 24480000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=001 | DATA=fa1f47b2
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 24490000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=002 | DATA=07d069c3
+UVM_INFO ../tb/env/aes_refmod.sv(207) @ 24490000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=002 | DATA=07d069c3
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 24500000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=003 | DATA=21450b92
+UVM_INFO ../tb/env/aes_refmod.sv(207) @ 24500000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=003 | DATA=21450b92
+UVM_INFO ../tb/sequences/clk/../aes/aes_sequence_basic.sv(225) @ 24500000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_SEQ] AES basic sequence completed
+UVM_INFO ../tb/sequences/virtual/minisoc_virtual_aes_sequence_basic.sv(57) @ 24500000: uvm_test_top.env.m_virtual_sequencer@@virtual_aes_seq [MINISOC_VIRTUAL_AES] MiniSoC AES basic test completed
+UVM_INFO ../tb/tests/minisoc_aes_basic_test.sv(53) @ 24500000: uvm_test_top [MINISOC_AES_TEST] MiniSoC AES basic test completed
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 24500000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 24500000: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
 
@@ -93,36 +145,33 @@ Number of caught UVM_FATAL reports   :    0
 Number of caught UVM_ERROR reports   :    0
 Number of caught UVM_WARNING reports :    0
 
-UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 6140000: reporter [UVM/REPORT/SERVER] 
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 24500000: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :   46
+UVM_INFO :   98
 UVM_WARNING :    0
 UVM_ERROR :    0
 UVM_FATAL :    0
 ** Report counts by id
+[AES_REFMOD]    58
+[AES_SEQ]     6
 [CLK_MONITOR]     1
-[MEM_SCOREBOARD]     2
-[MINISOC_COVERAGE]     3
-[MINISOC_SCOREBOARD]     5
+[MEM_MONITOR]     8
+[MINISOC_AES_TEST]     2
+[MINISOC_VIRTUAL_AES]     3
 [RNTST]     1
 [RST_DRV]     6
 [RST_MON]     7
 [RST_MULTIPLE]     2
-[SCOREBOARD]     7
-[SMOKE_TEST]     4
-[SPI_SCOREBOARD]     2
-[SPI_SEQUENCE]     1
 [TEST_DONE]     1
 [UVM/RELNOTES]     1
 [UVM/REPORT/CATCHER]     1
-[VIRTUAL_SEQ]     1
 [VIRTUAL_SQR]     1
 
 $finish called from file "/Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_root.svh", line 532.
-$finish at simulation time              6140000
+$finish at simulation time             24500000
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 6140000 ps
-CPU Time:      0.900 seconds;       Data structure size:   0.8Mb
-Mon Dec 14 10:47:02 2026
+Time: 24500000 ps
+CPU Time:      1.260 seconds;       Data structure size:   0.8Mb
+Thu Dec 17 14:33:56 2026

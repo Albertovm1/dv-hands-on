@@ -18,20 +18,15 @@ DUT_FILES := $(RTL_DIR)/minisoc_aes/minisoc_aes_key_exp.sv \
 #
 TB_DIR = ../tb
 
-# Memory Reference Model
-MEM_REFMOD_DIR = $(TB_DIR)/env/refmods/mem_refmod
-MEM_DPI_SV_FILE = $(MEM_REFMOD_DIR)/mem_refmod_dpi.sv
-MEM_C_FILE      = $(MEM_REFMOD_DIR)/mem_refmod.c
-
-# SPI Reference Model
-SPI_REFMOD_DIR = $(TB_DIR)/env/refmods/spi_refmod
-SPI_DPI_SV_FILE = $(SPI_REFMOD_DIR)/spi_refmod_dpi.sv
-SPI_C_FILE      = $(SPI_REFMOD_DIR)/spi_refmod.c
-
-C_FILES = $(MEM_C_FILE) $(SPI_C_FILE)
-
 TB_TOP_FILE = $(TB_DIR)/minisoc_top_tb.sv
 SVA_FILE    = $(TB_DIR)/top_assertions.sv
+
+#
+# REFMOD
+#
+REFMOD_DIR  = ../tb/env/refmod
+AES_DIR     = $(REFMOD_DIR)/cpp
+CRYPTOPP_DIR = $(HOME)/cryptopp_local
 
 INC_DIRS = +incdir+$(TB_DIR)/agents/minisoc_clk_agent \
            +incdir+$(TB_DIR)/agents/minisoc_rst_agent \
@@ -46,14 +41,15 @@ INC_DIRS = +incdir+$(TB_DIR)/agents/minisoc_clk_agent \
            +incdir+$(TB_DIR)/env/virtual_sequencer \
            +incdir+$(TB_DIR)/env/scoreboard \
            +incdir+$(TB_DIR)/env/coverage \
-           +incdir+$(TB_DIR)/tests
+           +incdir+$(TB_DIR)/tests \
+           +incdir+$(REFMOD_DIR)
 
 #
 # UVM
 #
 UVM_VERSION  = uvm-1.2
 UVM_SEED     = random
-UVM_TESTNAME = minisoc_smoke_test
+UVM_TESTNAME = minisoc_aes_basic_test
 
 #
 # Testbench source files
@@ -64,18 +60,29 @@ TB_FILES = \
     $(TB_DIR)/agents/minisoc_rst_agent/rst_if.sv \
     $(TB_DIR)/agents/minisoc_mem_agent/mem_if.sv \
     $(TB_DIR)/agents/minisoc_spi_agent/spi_if.sv \
+    \
     $(TB_DIR)/agents/minisoc_clk_agent/clk_agent_pkg.sv \
     $(TB_DIR)/agents/minisoc_rst_agent/rst_agent_pkg.sv \
     $(TB_DIR)/agents/minisoc_mem_agent/mem_agent_pkg.sv \
     $(TB_DIR)/agents/minisoc_spi_agent/spi_agent_pkg.sv \
-    $(MEM_DPI_SV_FILE) \
-    $(SPI_DPI_SV_FILE) \
+    \
     $(TB_DIR)/env/scoreboard/minisoc_scoreboard_pkg.sv \
     $(TB_DIR)/env/coverage/minisoc_coverage_pkg.sv \
     $(TB_DIR)/env/virtual_sequencer/minisoc_virtual_sequencer_pkg.sv \
+    \
     $(TB_DIR)/env/minisoc_env_pkg.sv \
     $(TB_DIR)/sequences/virtual/minisoc_virtual_sequence_pkg.sv \
     $(TB_DIR)/tests/minisoc_test_pkg.sv
+
+#
+# DPI-C / C++
+#
+C_FILES = $(AES_DIR)/aes_dpi_wrapper.cpp \
+          $(AES_DIR)/aux_aes.cpp
+
+CXX_FLAGS = -CFLAGS "-std=c++11 -I$(CRYPTOPP_DIR)/include -I$(AES_DIR)"
+
+CRYPTOPP_LIB = $(CRYPTOPP_DIR)/lib/libcryptopp.a
 
 #
 # VCS Setup / Config
@@ -107,7 +114,11 @@ vcs_compil:
 	@echo "[VCS] Compiling $(BLOCKNAME)..."
 	@mkdir -p $(OUT_DIR)
 	@mkdir -p $(LOG_DIR)
-	$(SIM) $(VCS_FLAGS_BASE) $(VCS_UVM_FLAGS) $(SRC_BUNDLE) $(C_FILES) -o $(SIMV_EXE)
+	$(SIM) $(VCS_FLAGS_BASE) $(VCS_UVM_FLAGS) \
+	    $(SRC_BUNDLE) $(C_FILES) \
+	    $(CXX_FLAGS) \
+	    $(CRYPTOPP_LIB) \
+	    -o $(SIMV_EXE)
 
 #
 # Run

@@ -1,1 +1,1 @@
--w  -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/Tools/synopsys/vcs/X-2025.06-SP2/include   
+-w  -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -std=c++11 -I/home/alberto.mamede/cryptopp_local/include -I../tb/env/refmod/cpp -O -I/Tools/synopsys/vcs/X-2025.06-SP2/include   

@@ -1,4 +1,4 @@
-964      
+1003     
 0 uvm_macros.svh
 0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/systemverilog/uvm_macros.svh
 0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/vcs/uvm_macros.svh
@@ -870,39 +870,6 @@
 0 ../tb/sequences/clk/spi_sequence_basic.sv
 0 ../tb/sequences/rst/spi_sequence_basic.sv
 0 ../tb/sequences/mem/spi_sequence_basic.sv
-0 minisoc_scoreboard.sv
-0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/systemverilog/minisoc_scoreboard.sv
-0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/vcs/minisoc_scoreboard.sv
-0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/verdi/minisoc_scoreboard.sv
-0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/minisoc_scoreboard.sv
-0 ../tb/agents/minisoc_clk_agent/minisoc_scoreboard.sv
-0 ../tb/agents/minisoc_rst_agent/minisoc_scoreboard.sv
-0 ../tb/agents/minisoc_mem_agent/minisoc_scoreboard.sv
-0 ../tb/agents/minisoc_spi_agent/minisoc_scoreboard.sv
-0 ../tb/sequences/clk/minisoc_scoreboard.sv
-0 ../tb/sequences/rst/minisoc_scoreboard.sv
-0 ../tb/sequences/mem/minisoc_scoreboard.sv
-0 ../tb/sequences/spi/minisoc_scoreboard.sv
-0 ../tb/sequences/virtual/minisoc_scoreboard.sv
-0 ../tb/env/minisoc_scoreboard.sv
-0 ../tb/env/virtual_sequencer/minisoc_scoreboard.sv
-0 minisoc_coverage.sv
-0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/systemverilog/minisoc_coverage.sv
-0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/vcs/minisoc_coverage.sv
-0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/verdi/minisoc_coverage.sv
-0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/minisoc_coverage.sv
-0 ../tb/agents/minisoc_clk_agent/minisoc_coverage.sv
-0 ../tb/agents/minisoc_rst_agent/minisoc_coverage.sv
-0 ../tb/agents/minisoc_mem_agent/minisoc_coverage.sv
-0 ../tb/agents/minisoc_spi_agent/minisoc_coverage.sv
-0 ../tb/sequences/clk/minisoc_coverage.sv
-0 ../tb/sequences/rst/minisoc_coverage.sv
-0 ../tb/sequences/mem/minisoc_coverage.sv
-0 ../tb/sequences/spi/minisoc_coverage.sv
-0 ../tb/sequences/virtual/minisoc_coverage.sv
-0 ../tb/env/minisoc_coverage.sv
-0 ../tb/env/virtual_sequencer/minisoc_coverage.sv
-0 ../tb/env/scoreboard/minisoc_coverage.sv
 0 minisoc_virtual_sequencer.sv
 0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/systemverilog/minisoc_virtual_sequencer.sv
 0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/vcs/minisoc_virtual_sequencer.sv
@@ -918,6 +885,20 @@
 0 ../tb/sequences/spi/minisoc_virtual_sequencer.sv
 0 ../tb/sequences/virtual/minisoc_virtual_sequencer.sv
 0 ../tb/env/minisoc_virtual_sequencer.sv
+0 aes_refmod.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/systemverilog/aes_refmod.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/vcs/aes_refmod.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/verdi/aes_refmod.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/aes_refmod.sv
+0 ../tb/agents/minisoc_clk_agent/aes_refmod.sv
+0 ../tb/agents/minisoc_rst_agent/aes_refmod.sv
+0 ../tb/agents/minisoc_mem_agent/aes_refmod.sv
+0 ../tb/agents/minisoc_spi_agent/aes_refmod.sv
+0 ../tb/sequences/clk/aes_refmod.sv
+0 ../tb/sequences/rst/aes_refmod.sv
+0 ../tb/sequences/mem/aes_refmod.sv
+0 ../tb/sequences/spi/aes_refmod.sv
+0 ../tb/sequences/virtual/aes_refmod.sv
 0 minisoc_env.sv
 0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/systemverilog/minisoc_env.sv
 0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/vcs/minisoc_env.sv
@@ -945,6 +926,28 @@
 0 ../tb/sequences/rst/minisoc_virtual_sequence_basic.sv
 0 ../tb/sequences/mem/minisoc_virtual_sequence_basic.sv
 0 ../tb/sequences/spi/minisoc_virtual_sequence_basic.sv
+0 ../aes/aes_sequence_basic.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/systemverilog/../aes/aes_sequence_basic.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/vcs/../aes/aes_sequence_basic.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/verdi/../aes/aes_sequence_basic.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/../aes/aes_sequence_basic.sv
+0 ../tb/agents/minisoc_clk_agent/../aes/aes_sequence_basic.sv
+0 ../tb/agents/minisoc_rst_agent/../aes/aes_sequence_basic.sv
+0 ../tb/agents/minisoc_mem_agent/../aes/aes_sequence_basic.sv
+0 ../tb/agents/minisoc_spi_agent/../aes/aes_sequence_basic.sv
+0 minisoc_virtual_aes_sequence_basic.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/systemverilog/minisoc_virtual_aes_sequence_basic.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/vcs/minisoc_virtual_aes_sequence_basic.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/verdi/minisoc_virtual_aes_sequence_basic.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/minisoc_virtual_aes_sequence_basic.sv
+0 ../tb/agents/minisoc_clk_agent/minisoc_virtual_aes_sequence_basic.sv
+0 ../tb/agents/minisoc_rst_agent/minisoc_virtual_aes_sequence_basic.sv
+0 ../tb/agents/minisoc_mem_agent/minisoc_virtual_aes_sequence_basic.sv
+0 ../tb/agents/minisoc_spi_agent/minisoc_virtual_aes_sequence_basic.sv
+0 ../tb/sequences/clk/minisoc_virtual_aes_sequence_basic.sv
+0 ../tb/sequences/rst/minisoc_virtual_aes_sequence_basic.sv
+0 ../tb/sequences/mem/minisoc_virtual_aes_sequence_basic.sv
+0 ../tb/sequences/spi/minisoc_virtual_aes_sequence_basic.sv
 0 minisoc_smoke_test.sv
 0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/systemverilog/minisoc_smoke_test.sv
 0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/vcs/minisoc_smoke_test.sv
@@ -963,7 +966,43 @@
 0 ../tb/env/virtual_sequencer/minisoc_smoke_test.sv
 0 ../tb/env/scoreboard/minisoc_smoke_test.sv
 0 ../tb/env/coverage/minisoc_smoke_test.sv
-86
+0 minisoc_aes_basic_test.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/systemverilog/minisoc_aes_basic_test.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/vcs/minisoc_aes_basic_test.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/verdi/minisoc_aes_basic_test.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/minisoc_aes_basic_test.sv
+0 ../tb/agents/minisoc_clk_agent/minisoc_aes_basic_test.sv
+0 ../tb/agents/minisoc_rst_agent/minisoc_aes_basic_test.sv
+0 ../tb/agents/minisoc_mem_agent/minisoc_aes_basic_test.sv
+0 ../tb/agents/minisoc_spi_agent/minisoc_aes_basic_test.sv
+0 ../tb/sequences/clk/minisoc_aes_basic_test.sv
+0 ../tb/sequences/rst/minisoc_aes_basic_test.sv
+0 ../tb/sequences/mem/minisoc_aes_basic_test.sv
+0 ../tb/sequences/spi/minisoc_aes_basic_test.sv
+0 ../tb/sequences/virtual/minisoc_aes_basic_test.sv
+0 ../tb/env/minisoc_aes_basic_test.sv
+0 ../tb/env/virtual_sequencer/minisoc_aes_basic_test.sv
+0 ../tb/env/scoreboard/minisoc_aes_basic_test.sv
+0 ../tb/env/coverage/minisoc_aes_basic_test.sv
+0 minisoc_refmod_test.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/systemverilog/minisoc_refmod_test.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/vcs/minisoc_refmod_test.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/verdi/minisoc_refmod_test.sv
+0 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/minisoc_refmod_test.sv
+0 ../tb/agents/minisoc_clk_agent/minisoc_refmod_test.sv
+0 ../tb/agents/minisoc_rst_agent/minisoc_refmod_test.sv
+0 ../tb/agents/minisoc_mem_agent/minisoc_refmod_test.sv
+0 ../tb/agents/minisoc_spi_agent/minisoc_refmod_test.sv
+0 ../tb/sequences/clk/minisoc_refmod_test.sv
+0 ../tb/sequences/rst/minisoc_refmod_test.sv
+0 ../tb/sequences/mem/minisoc_refmod_test.sv
+0 ../tb/sequences/spi/minisoc_refmod_test.sv
+0 ../tb/sequences/virtual/minisoc_refmod_test.sv
+0 ../tb/env/minisoc_refmod_test.sv
+0 ../tb/env/virtual_sequencer/minisoc_refmod_test.sv
+0 ../tb/env/scoreboard/minisoc_refmod_test.sv
+0 ../tb/env/coverage/minisoc_refmod_test.sv
+85
 +define+UVM_VCS_RECORD
 +define+UVM_VERDI_VIF_RECORD
 +incdir+../tb/agents/minisoc_clk_agent
@@ -972,6 +1011,7 @@
 +incdir+../tb/agents/minisoc_spi_agent
 +incdir+../tb/env
 +incdir+../tb/env/coverage
++incdir+../tb/env/refmod
 +incdir+../tb/env/scoreboard
 +incdir+../tb/env/virtual_sequencer
 +incdir+../tb/sequences/clk
@@ -989,14 +1029,14 @@
 -Mamsrun=
 -Masflags=
 -Mcc=gcc
--Mcfl= -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/Tools/synopsys/vcs/X-2025.06-SP2/include
+-Mcfl= -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -std=c++11 -I/home/alberto.mamede/cryptopp_local/include -I../tb/env/refmod/cpp -O -I/Tools/synopsys/vcs/X-2025.06-SP2/include
 -Mcplusplus=g++
 -Mcrt0=
 -Mcrtn=
--Mcsrc=../tb/env/refmods/mem_refmod/mem_refmod.c ../tb/env/refmods/spi_refmod/spi_refmod.c /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/dpi/uvm_dpi.cc /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/verdi/dpi/uvm_verdi_dpi.cpp
+-Mcsrc=../tb/env/refmod/cpp/aes_dpi_wrapper.cpp ../tb/env/refmod/cpp/aux_aes.cpp /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/dpi/uvm_dpi.cc /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/verdi/dpi/uvm_verdi_dpi.cpp
 -Mexternalobj=
 -Mldflags= -rdynamic
--Mobjects= /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/libvirsim.so /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/liberrorinf.so /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/libsnpsmalloc.so /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/libvfs.so
+-Mobjects= /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/libvirsim.so /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/liberrorinf.so /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/libsnpsmalloc.so /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/libvfs.so /home/alberto.mamede/cryptopp_local/lib/libcryptopp.a
 -Mout=build/vcs/minisoc_top_sim
 -Msaverestoreobj=/Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/vcs_save_restore_new.o
 -Msyslibs=/Tools/synopsys/verdi/X-2025.06-SP2/share/PLI/VCS/LINUX64/pli.a -ldl
@@ -1040,8 +1080,6 @@ build/vcs/minisoc_top_sim
 ../tb/agents/minisoc_rst_agent/rst_agent_pkg.sv
 ../tb/agents/minisoc_mem_agent/mem_agent_pkg.sv
 ../tb/agents/minisoc_spi_agent/spi_agent_pkg.sv
-../tb/env/refmods/mem_refmod/mem_refmod_dpi.sv
-../tb/env/refmods/spi_refmod/spi_refmod_dpi.sv
 ../tb/env/scoreboard/minisoc_scoreboard_pkg.sv
 ../tb/env/coverage/minisoc_coverage_pkg.sv
 ../tb/env/virtual_sequencer/minisoc_virtual_sequencer_pkg.sv
@@ -1052,16 +1090,16 @@ build/vcs/minisoc_top_sim
 ../tb/minisoc_top_tb.sv
 99
 which_declare=declare -f
-XDG_SESSION_ID=6330
+XDG_SESSION_ID=7121
 XDG_RUNTIME_DIR=/run/user/1029
 XDG_DATA_DIRS=/home/alberto.mamede/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
 XA_HOMEDIR=/Tools/synopsys/xa/X-2025.06-SP2
 WV_HOMEDIR=/Tools/synopsys/wv/X-2025.06-SP2
 VSCODE_PYTHON_AUTOACTIVATE_GUARD=1
-VSCODE_IPC_HOOK_CLI=/run/user/1029/vscode-ipc-2e1229c3-b615-4751-8349-d2ca18a755c5.sock
-VSCODE_GIT_IPC_HANDLE=/run/user/1029/vscode-git-8382a83002.sock
-VSCODE_GIT_ASKPASS_NODE=/home/alberto.mamede/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/node
-VSCODE_GIT_ASKPASS_MAIN=/home/alberto.mamede/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/extensions/git/dist/askpass-main.js
+VSCODE_IPC_HOOK_CLI=/run/user/1029/vscode-ipc-419c12c7-e64b-4b57-8e76-e0295a092e33.sock
+VSCODE_GIT_IPC_HANDLE=/run/user/1029/vscode-git-71c26c631f.sock
+VSCODE_GIT_ASKPASS_NODE=/home/alberto.mamede/.vscode-server/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d466af/server/node
+VSCODE_GIT_ASKPASS_MAIN=/home/alberto.mamede/.vscode-server/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d466af/server/extensions/git/dist/askpass-main.js
 VSCODE_GIT_ASKPASS_EXTRA_ARGS=
 VMR_MODE_FLAG=64
 VERDI_HOME=/Tools/synopsys/verdi/X-2025.06-SP2
@@ -1083,14 +1121,14 @@ UVM_HOME=/Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm
 UNAME=/bin/uname
 TOOL_HOME=/Tools/synopsys/vcs/X-2025.06-SP2/linux64
 TESTMAX_HOMEDIR=/Tools/synopsys/testmax/X-2025.06-SP2
-TERM_PROGRAM_VERSION=1.149.0
+TERM_PROGRAM_VERSION=1.150.0
 TERM_PROGRAM=vscode
 SYN_HOMEDIR=/Tools/synopsys/syn/X-2025.06-SP2
 SYNOPSYS_LC_ROOT=/Tools/synopsys/lc/X-2025.06-SP2
 SYNOPSYS=/Tools/synopsys
 STARRC_HOMEDIR=/Tools/synopsys/starrc/X-2025.06-SP3
-SSH_CONNECTION=177.37.144.16 1157 192.168.13.69 22
-SSH_CLIENT=177.37.144.16 1157 22
+SSH_CONNECTION=177.37.144.208 33860 192.168.13.69 22
+SSH_CLIENT=177.37.144.208 33860 22
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 SPYGLASS_HOME=/Tools/synopsys/spyglass/X-2025.06-SP2/SPYGLASS_HOME
 SNPS_VERDI_INTERNAL_LP_XML_NEW_FLOW=1
@@ -1119,8 +1157,8 @@ MODULEPATH_modshare=/usr/share/Modules/modulefiles:2:/etc/modulefiles:2:/usr/sha
 MODULEPATH=/etc/scl/modulefiles:/etc/scl/modulefiles:/etc/scl/modulefiles:/usr/share/Modules/modulefiles:/etc/modulefiles:/usr/share/modulefiles
 MILK_HOME=/Tools/synopsys/mw/X-2025.06
 MFLAGS=
-MAKE_TERMOUT=/dev/pts/29
-MAKE_TERMERR=/dev/pts/29
+MAKE_TERMOUT=/dev/pts/23
+MAKE_TERMERR=/dev/pts/23
 MAKELEVEL=1
 MAKEFLAGS=
 LOADEDMODULES=
@@ -1134,7 +1172,7 @@ ICVALIDATOR_HOME=/Tools/synopsys/icvalidator/X-2025.06-SP2
 ICC2_HOME=/Tools/synopsys/icc2/X-2025.06-SP2
 HSP_HOME=/Tools/synopsys/hspice/X-2025.06-SP2-2/hspice
 HISTCONTROL=ignoredups
-GIT_ASKPASS=/home/alberto.mamede/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/extensions/git/dist/askpass.sh
+GIT_ASKPASS=/home/alberto.mamede/.vscode-server/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d466af/server/extensions/git/dist/askpass.sh
 FUSION_HOMEDIR=/Tools/synopsys/fusioncompiler/X-2025.06-SP3
 FPGA_HOMEDIR=/Tools/synopsys/fpga/W-2025.03
 FM_HOME=/Tools/synopsys/fm/X-2025.06-SP3
@@ -1152,42 +1190,45 @@ BASH_FUNC_ml%%=() {  module ml "$@"_}
 BASH_FUNC__module_raw%%=() {  unset _mlshdbg;_ if [ "${MODULES_SILENT_SHELL_DEBUG:-0}" = '1' ]; then_ case "$-" in _ *v*x*)_ set +vx;_ _mlshdbg='vx'_ ;;_ *v*)_ set +v;_ _mlshdbg='v'_ ;;_ *x*)_ set +x;_ _mlshdbg='x'_ ;;_ *)_ _mlshdbg=''_ ;;_ esac;_ fi;_ unset _mlre _mlIFS;_ if [ -n "${IFS+x}" ]; then_ _mlIFS=$IFS;_ fi;_ IFS=' ';_ for _mlv in ${MODULES_RUN_QUARANTINE:-};_ do_ if [ "${_mlv}" = "${_mlv##*[!A-Za-z0-9_]}" -a "${_mlv}" = "${_mlv#[0-9]}" ]; then_ if [ -n "`eval 'echo ${'$_mlv'+x}'`" ]; then_ _mlre="${_mlre:-}${_mlv}_modquar='`eval 'echo ${'$_mlv'}'`' ";_ fi;_ _mlrv="MODULES_RUNENV_${_mlv}";_ _mlre="${_mlre:-}${_mlv}='`eval 'echo ${'$_mlrv':-}'`' ";_ fi;_ done;_ if [ -n "${_mlre:-}" ]; then_ eval `eval ${_mlre} /usr/bin/tclsh /usr/share/Modules/libexec/modulecmd.tcl bash '"$@"'`;_ else_ eval `/usr/bin/tclsh /usr/share/Modules/libexec/modulecmd.tcl bash "$@"`;_ fi;_ _mlstatus=$?;_ if [ -n "${_mlIFS+x}" ]; then_ IFS=$_mlIFS;_ else_ unset IFS;_ fi;_ unset _mlre _mlv _mlrv _mlIFS;_ if [ -n "${_mlshdbg:-}" ]; then_ set -$_mlshdbg;_ fi;_ unset _mlshdbg;_ return $_mlstatus_}
 0
 0
-230
-1797255091 ../tb/tests/minisoc_smoke_test.sv
-1797255971 ../tb/sequences/virtual/minisoc_virtual_sequence_basic.sv
-1797254192 ../tb/env/minisoc_env.sv
-1797255996 ../tb/env/virtual_sequencer/minisoc_virtual_sequencer.sv
-1796840922 ../tb/env/coverage/minisoc_coverage.sv
-1796839969 ../tb/env/scoreboard/minisoc_scoreboard.sv
-1796841430 ../tb/sequences/spi/spi_sequence_basic.sv
-1797254054 ../tb/agents/minisoc_spi_agent/spi_agent.sv
+231
+1797525432 ../tb/tests/minisoc_refmod_test.sv
+1797349883 ../tb/tests/minisoc_aes_basic_test.sv
+1797256864 ../tb/tests/minisoc_smoke_test.sv
+1797349855 ../tb/sequences/virtual/minisoc_virtual_aes_sequence_basic.sv
+1797517255 ../tb/sequences/clk/../aes/aes_sequence_basic.sv
+1797256864 ../tb/sequences/virtual/minisoc_virtual_sequence_basic.sv
+1797527023 ../tb/env/minisoc_env.sv
+1797528811 ../tb/env/aes_refmod.sv
+1797256864 ../tb/env/virtual_sequencer/minisoc_virtual_sequencer.sv
+1797456183 ../tb/sequences/spi/spi_sequence_basic.sv
+1797256864 ../tb/agents/minisoc_spi_agent/spi_agent.sv
 1795574226 ../tb/agents/minisoc_spi_agent/spi_monitor.sv
-1795623858 ../tb/agents/minisoc_spi_agent/spi_driver.sv
-1797253682 ../tb/agents/minisoc_spi_agent/spi_sequencer.sv
+1797256864 ../tb/agents/minisoc_spi_agent/spi_driver.sv
+1797256864 ../tb/agents/minisoc_spi_agent/spi_sequencer.sv
 1795574226 ../tb/agents/minisoc_spi_agent/spi_seq_item.sv
 1795574226 ../tb/sequences/mem/mem_sequence_random.sv
-1795632053 ../tb/sequences/mem/mem_sequence_overwrite.sv
-1795632003 ../tb/sequences/mem/mem_sequence_multiple.sv
-1795631960 ../tb/sequences/mem/mem_sequence_data_patterns.sv
-1795631827 ../tb/sequences/mem/mem_sequence_boundary.sv
-1795574226 ../tb/sequences/mem/mem_sequence_basic.sv
-1797253971 ../tb/agents/minisoc_mem_agent/mem_agent.sv
-1794940999 ../tb/agents/minisoc_mem_agent/mem_monitor.sv
+1797256864 ../tb/sequences/mem/mem_sequence_overwrite.sv
+1797256864 ../tb/sequences/mem/mem_sequence_multiple.sv
+1797256864 ../tb/sequences/mem/mem_sequence_data_patterns.sv
+1797256864 ../tb/sequences/mem/mem_sequence_boundary.sv
+1797458660 ../tb/sequences/mem/mem_sequence_basic.sv
+1797256864 ../tb/agents/minisoc_mem_agent/mem_agent.sv
+1797528779 ../tb/agents/minisoc_mem_agent/mem_monitor.sv
 1795574226 ../tb/agents/minisoc_mem_agent/mem_driver.sv
-1797253596 ../tb/agents/minisoc_mem_agent/mem_sequencer.sv
+1797256864 ../tb/agents/minisoc_mem_agent/mem_sequencer.sv
 1795574226 ../tb/agents/minisoc_mem_agent/mem_seq_item.sv
 1793910778 ../tb/sequences/rst/rst_sequence_multiple.sv
 1793913227 ../tb/sequences/rst/rst_sequence_base.sv
-1797254033 ../tb/agents/minisoc_rst_agent/rst_agent.sv
+1797256864 ../tb/agents/minisoc_rst_agent/rst_agent.sv
 1793913613 ../tb/agents/minisoc_rst_agent/rst_monitor.sv
 1793908970 ../tb/agents/minisoc_rst_agent/rst_driver.sv
-1797253652 ../tb/agents/minisoc_rst_agent/rst_sequencer.sv
+1797256864 ../tb/agents/minisoc_rst_agent/rst_sequencer.sv
 1793908016 ../tb/agents/minisoc_rst_agent/rst_seq_item.sv
-1797254085 ../tb/agents/minisoc_clk_agent/clk_agent.sv
+1797256864 ../tb/agents/minisoc_clk_agent/clk_agent.sv
 1793906325 ../tb/agents/minisoc_clk_agent/clk_monitor.sv
 1793904200 ../tb/agents/minisoc_clk_agent/clk_driver.sv
 1793903301 ../tb/sequences/clk/clk_sequence.sv
-1797251851 ../tb/agents/minisoc_clk_agent/clk_sequencer.sv
+1797256864 ../tb/agents/minisoc_clk_agent/clk_sequencer.sv
 1793904369 ../tb/agents/minisoc_clk_agent/clk_mon_item.sv
 1793839346 ../tb/agents/minisoc_clk_agent/clk_seq_item.sv
 1764580059 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/verdi/uvm_verdi_pli.svh
@@ -1352,22 +1393,20 @@ BASH_FUNC__module_raw%%=() {  unset _mlshdbg;_ if [ "${MODULES_SILENT_SHELL_DEBU
 1764580058 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/macros/uvm_version_defines.svh
 1764580059 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/uvm_macros.svh
 1764591403 /Tools/synopsys/vcs/X-2025.06-SP2/linux64/packages/snps_msv_nettype_pkg/AN.DB
-1797255185 ../tb/minisoc_top_tb.sv
+1797524912 ../tb/minisoc_top_tb.sv
 1793144557 ../tb/top_assertions.sv
-1797255153 ../tb/tests/minisoc_test_pkg.sv
-1797255684 ../tb/sequences/virtual/minisoc_virtual_sequence_pkg.sv
-1797254268 ../tb/env/minisoc_env_pkg.sv
-1797254317 ../tb/env/virtual_sequencer/minisoc_virtual_sequencer_pkg.sv
-1796839755 ../tb/env/coverage/minisoc_coverage_pkg.sv
-1796839861 ../tb/env/scoreboard/minisoc_scoreboard_pkg.sv
-1795574915 ../tb/env/refmods/spi_refmod/spi_refmod_dpi.sv
-1795574226 ../tb/env/refmods/mem_refmod/mem_refmod_dpi.sv
+1797526818 ../tb/tests/minisoc_test_pkg.sv
+1797350332 ../tb/sequences/virtual/minisoc_virtual_sequence_pkg.sv
+1797527069 ../tb/env/minisoc_env_pkg.sv
+1797256864 ../tb/env/virtual_sequencer/minisoc_virtual_sequencer_pkg.sv
+1797522344 ../tb/env/coverage/minisoc_coverage_pkg.sv
+1797522353 ../tb/env/scoreboard/minisoc_scoreboard_pkg.sv
 1795576093 ../tb/agents/minisoc_spi_agent/spi_agent_pkg.sv
 1795574226 ../tb/agents/minisoc_mem_agent/mem_agent_pkg.sv
-1796840142 ../tb/agents/minisoc_rst_agent/rst_agent_pkg.sv
+1797256864 ../tb/agents/minisoc_rst_agent/rst_agent_pkg.sv
 1793902491 ../tb/agents/minisoc_clk_agent/clk_agent_pkg.sv
 1795574226 ../tb/agents/minisoc_spi_agent/spi_if.sv
-1795574226 ../tb/agents/minisoc_mem_agent/mem_if.sv
+1797265465 ../tb/agents/minisoc_mem_agent/mem_if.sv
 1793666467 ../tb/agents/minisoc_rst_agent/rst_if.sv
 1793901633 ../tb/agents/minisoc_clk_agent/clk_if.sv
 1793666467 ../../rtl/rtl/minisoc_top.sv
@@ -1383,14 +1422,15 @@ BASH_FUNC__module_raw%%=() {  unset _mlshdbg;_ if [ "${MODULES_SILENT_SHELL_DEBU
 1764580059 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/uvm_pkg.sv
 1764232856 /Tools/synopsys/verdi/X-2025.06-SP2/share/PLI/VCS/LINUX64/verdi.tab
 1764575419 /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/vcsdp_lite.tab
-8
-1795574226 ../tb/env/refmods/mem_refmod/mem_refmod.c
-1795632365 ../tb/env/refmods/spi_refmod/spi_refmod.c
+9
+1797517303 ../tb/env/refmod/cpp/aes_dpi_wrapper.cpp
+1797517303 ../tb/env/refmod/cpp/aux_aes.cpp
 1764580058 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/dpi/uvm_dpi.cc
 1764580058 /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/verdi/dpi/uvm_verdi_dpi.cpp
 1764579420 /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/libvirsim.so
 1764576997 /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/liberrorinf.so
 1764576990 /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/libsnpsmalloc.so
 1764576977 /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/libvfs.so
-1797256021 build/vcs/minisoc_top_sim.daidir
+1797518465 /home/alberto.mamede/cryptopp_local/lib/libcryptopp.a
+1797528835 build/vcs/minisoc_top_sim.daidir
 -1 partitionlib

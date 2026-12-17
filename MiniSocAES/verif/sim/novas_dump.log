@@ -89,26 +89,26 @@ ANF: vhdi_enc_def_get_handle_by_module_id('./build/vcs/minisoc_top_sim: undefine
 VCS compile option:
  option[0]: ./build/vcs/minisoc_top_sim
  option[1]: +ntb_random_seed=random
- option[2]: +UVM_TESTNAME=minisoc_smoke_test
+ option[2]: +UVM_TESTNAME=minisoc_aes_basic_test
  option[3]: -l
  option[4]: build/vcs/logs/vcs_run.log
  option[5]: /Tools/synopsys/vcs/X-2025.06-SP2/linux64/bin/vcs1fe
  option[6]: -Mcc=gcc
  option[7]: -Mcplusplus=g++
  option[8]: -Masflags=
- option[9]: -Mcfl= -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/Tools/synopsys/vcs/X-2025.06-SP2/include 
+ option[9]: -Mcfl= -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -std=c++11 -I/home/alberto.mamede/cryptopp_local/include -I../tb/env/refmod/cpp -O -I/Tools/synopsys/vcs/X-2025.06-SP2/include 
  option[10]: -Mxllcflags=
  option[11]: -Mxcflags= -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -I/Tools/synopsys/vcs/X-2025.06-SP2/include
  option[12]: -Mldflags= -rdynamic 
  option[13]: -Mout=build/vcs/minisoc_top_sim
  option[14]: -Mamsrun=
  option[15]: -Mvcsaceobjs=
- option[16]: -Mobjects= /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/libvirsim.so /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/liberrorinf.so /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/libsnpsmalloc.so /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/libvfs.so 
+ option[16]: -Mobjects= /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/libvirsim.so /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/liberrorinf.so /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/libsnpsmalloc.so /Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/libvfs.so /home/alberto.mamede/cryptopp_local/lib/libcryptopp.a 
  option[17]: -Mexternalobj=
  option[18]: -Msaverestoreobj=/Tools/synopsys/vcs/X-2025.06-SP2/linux64/lib/vcs_save_restore_new.o
  option[19]: -Mcrt0=
  option[20]: -Mcrtn=
- option[21]: -Mcsrc=../tb/env/refmods/mem_refmod/mem_refmod.c ../tb/env/refmods/spi_refmod/spi_refmod.c /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/dpi/uvm_dpi.cc /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/verdi/dpi/uvm_verdi_dpi.cpp 
+ option[21]: -Mcsrc=../tb/env/refmod/cpp/aes_dpi_wrapper.cpp ../tb/env/refmod/cpp/aux_aes.cpp /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/dpi/uvm_dpi.cc /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/verdi/dpi/uvm_verdi_dpi.cpp 
  option[22]: -Msyslibs=/Tools/synopsys/verdi/X-2025.06-SP2/share/PLI/VCS/LINUX64/pli.a -ldl 
  option[23]: -l
  option[24]: build/vcs/logs/vcs_comp.log
@@ -150,10 +150,11 @@ VCS compile option:
  option[60]: +incdir+../tb/env/scoreboard
  option[61]: +incdir+../tb/env/coverage
  option[62]: +incdir+../tb/tests
- option[63]: -load
- option[64]: /Tools/synopsys/verdi/X-2025.06-SP2/share/PLI/VCS/LINUX64/libnovas.so:FSDBDumpCmd
- option[65]: nusym_mode
- option[66]: timescale=1ns/1ps
+ option[63]: +incdir+../tb/env/refmod
+ option[64]: -load
+ option[65]: /Tools/synopsys/verdi/X-2025.06-SP2/share/PLI/VCS/LINUX64/libnovas.so:FSDBDumpCmd
+ option[66]: nusym_mode
+ option[67]: timescale=1ns/1ps
 Chronologic Simulation VCS Release X-2025.06-SP2_Full64
 Linux 4.18.0-553.132.1.el8_10.x86_64 #1 SMP Thu Jun 11 14:27:43 UTC 2026 x86_64
 CPU cores: 64
@@ -173,7 +174,7 @@ maxproc		1028315
 (Special)Runtime environment variables:
 
 Runtime environment variables:
-VSCODE_GIT_ASKPASS_MAIN=/home/alberto.mamede/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/extensions/git/dist/askpass-main.js
+VSCODE_GIT_ASKPASS_MAIN=/home/alberto.mamede/.vscode-server/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d466af/server/extensions/git/dist/askpass-main.js
 MILK_HOME=/Tools/synopsys/mw/X-2025.06
 WV_HOMEDIR=/Tools/synopsys/wv/X-2025.06-SP2
 MODULEPATH=/etc/scl/modulefiles:/etc/scl/modulefiles:/etc/scl/modulefiles:/usr/share/Modules/modulefiles:/etc/modulefiles:/usr/share/modulefiles
@@ -187,8 +188,8 @@ LESSOPEN=||/usr/bin/lesspipe.sh %s
 FM_HOME=/Tools/synopsys/fm/X-2025.06-SP3
 MODULES_RUN_QUARANTINE=LD_LIBRARY_PATH LD_PRELOAD
 PRIMEWAVERELIABILITY_HOMEDIR=/Tools/synopsys/primewavereliability/X-2025.06-SP2-2
-SSH_CONNECTION=177.37.144.16 1157 192.168.13.69 22
-PATH=/Tools/PDK/SAED90/PDK_Analog/scripts:/Tools/PDK/SAED32/PDK_Analog/scripts:/Tools/synopsys/primewavereliability/X-2025.06-SP2-2/bin:/Tools/synopsys/xa/X-2025.06-SP2/bin:/Tools/synopsys/wv/X-2025.06-SP2/bin:/Tools/synopsys/testmax/X-2025.06-SP2/bin:/Tools/synopsys/spyglass/X-2025.06-SP2/SPYGLASS_HOME/bin:/Tools/synopsys/identify/W-2025.03/bin:/Tools/synopsys/fpga/W-2025.03/bin:/Tools/synopsys/execman/X-2025.06-SP2/VMS/bin:/Tools/synopsys/pprtl/X-2025.06-SP2/bin:/Tools/synopsys/primelib/X-2025.06-SP2/bin:/Tools/synopsys/vc_static/X-2025.06-SP2/bin:/Tools/synopsys/hspice/X-2025.06-SP2-2/hspice/bin:/Tools/synopsys/lc/X-2025.06-SP2/bin:/Tools/synopsys/fm/X-2025.06-SP3/bin:/Tools/synopsys/verdi/X-2025.06-SP2/bin:/Tools/synopsys/vcs/X-2025.06-SP2/bin:/Tools/synopsys/syn/X-2025.06-SP2/bin:/Tools/synopsys/fusioncompiler/X-2025.06-SP3/bin:/Tools/synopsys/customcompiler/X-2025.06-SP2-2/bin:/Tools/synopsys/starrc/X-2025.06-SP3/bin:/Tools/synopsys/prime/X-2025.06-SP2/bin:/Tools/synopsys/primesim/X-2025.06-SP2-3/bin:/Tools/synopsys/mw/X-2025.06/bin:/Tools/synopsys/icvalidator/X-2025.06-SP2/bin:/Tools/synopsys/icc2/X-2025.06-SP2/bin:/home/alberto.mamede/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/bin/remote-cli:/home/alberto.mamede/.local/bin:/home/alberto.mamede/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/alberto.mamede/.vscode-server/data/User/globalStorage/github.copilot-chat/debugCommand:/home/alberto.mamede/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/bin/copilot-shim
+SSH_CONNECTION=177.37.144.208 33860 192.168.13.69 22
+PATH=/Tools/PDK/SAED90/PDK_Analog/scripts:/Tools/PDK/SAED32/PDK_Analog/scripts:/Tools/synopsys/primewavereliability/X-2025.06-SP2-2/bin:/Tools/synopsys/xa/X-2025.06-SP2/bin:/Tools/synopsys/wv/X-2025.06-SP2/bin:/Tools/synopsys/testmax/X-2025.06-SP2/bin:/Tools/synopsys/spyglass/X-2025.06-SP2/SPYGLASS_HOME/bin:/Tools/synopsys/identify/W-2025.03/bin:/Tools/synopsys/fpga/W-2025.03/bin:/Tools/synopsys/execman/X-2025.06-SP2/VMS/bin:/Tools/synopsys/pprtl/X-2025.06-SP2/bin:/Tools/synopsys/primelib/X-2025.06-SP2/bin:/Tools/synopsys/vc_static/X-2025.06-SP2/bin:/Tools/synopsys/hspice/X-2025.06-SP2-2/hspice/bin:/Tools/synopsys/lc/X-2025.06-SP2/bin:/Tools/synopsys/fm/X-2025.06-SP3/bin:/Tools/synopsys/verdi/X-2025.06-SP2/bin:/Tools/synopsys/vcs/X-2025.06-SP2/bin:/Tools/synopsys/syn/X-2025.06-SP2/bin:/Tools/synopsys/fusioncompiler/X-2025.06-SP3/bin:/Tools/synopsys/customcompiler/X-2025.06-SP2-2/bin:/Tools/synopsys/starrc/X-2025.06-SP3/bin:/Tools/synopsys/prime/X-2025.06-SP2/bin:/Tools/synopsys/primesim/X-2025.06-SP2-3/bin:/Tools/synopsys/mw/X-2025.06/bin:/Tools/synopsys/icvalidator/X-2025.06-SP2/bin:/Tools/synopsys/icc2/X-2025.06-SP2/bin:/home/alberto.mamede/.vscode-server/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d466af/server/bin/remote-cli:/home/alberto.mamede/.local/bin:/home/alberto.mamede/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/alberto.mamede/.vscode-server/data/User/globalStorage/github.copilot-chat/debugCommand:/home/alberto.mamede/.vscode-server/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d466af/server/bin/copilot-shim
 LM_LICENSE_FILE=27020@melicense.embedded.ufcg.edu.br
 PPRTL_HOMEDIR=/Tools/synopsys/pprtl/X-2025.06-SP2
 STARRC_HOMEDIR=/Tools/synopsys/starrc/X-2025.06-SP3
@@ -209,7 +210,7 @@ which_declare=declare -f
 HOME=/home/alberto.mamede
 VCS_HOME=/Tools/synopsys/vcs/X-2025.06-SP2
 PWD=/home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/sim
-VSCODE_IPC_HOOK_CLI=/run/user/1029/vscode-ipc-2e1229c3-b615-4751-8349-d2ca18a755c5.sock
+VSCODE_IPC_HOOK_CLI=/run/user/1029/vscode-ipc-419c12c7-e64b-4b57-8e76-e0295a092e33.sock
 TESTMAX_HOMEDIR=/Tools/synopsys/testmax/X-2025.06-SP2
 VERDI_HOME=/Tools/synopsys/verdi/X-2025.06-SP2
 MANPATH=:
@@ -222,7 +223,7 @@ SELINUX_LEVEL_REQUESTED=
 UVM_HOME=/Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm
 HOSTNAME=srv-microeletronica3
 VCS_TARGET_ARCH=linux64
-VSCODE_GIT_IPC_HANDLE=/run/user/1029/vscode-git-8382a83002.sock
+VSCODE_GIT_IPC_HANDLE=/run/user/1029/vscode-git-71c26c631f.sock
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 COLORTERM=truecolor
 SHLVL=5
@@ -251,7 +252,7 @@ BASH_FUNC_switchml%%=() {  typeset swfound=1;
  fi
 }
 PRIMELIB_HOMEDIR=/Tools/synopsys/primelib/X-2025.06-SP2
-XDG_SESSION_ID=6330
+XDG_SESSION_ID=7121
 USER=alberto.mamede
 IDENTIFY_HOMEDIR=/Tools/synopsys/identify/W-2025.03
 COPILOT_DEBUG_NONCE=88d68895e8efa24b7944d383c579eae5
@@ -265,26 +266,26 @@ VC_STATIC_HOME=/Tools/synopsys/vc_static/X-2025.06-SP2
 TERM_PROGRAM=vscode
 BASH_FUNC_ml%%=() {  module ml "$@"
 }
-VSCODE_GIT_ASKPASS_NODE=/home/alberto.mamede/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/node
+VSCODE_GIT_ASKPASS_NODE=/home/alberto.mamede/.vscode-server/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d466af/server/node
 BASH_FUNC_module%%=() {  _module_raw "$@" 2>&1
 }
 MAKEFLAGS=
 MFLAGS=
-SSH_CLIENT=177.37.144.16 1157 22
-TERM_PROGRAM_VERSION=1.149.0
+SSH_CLIENT=177.37.144.208 33860 22
+TERM_PROGRAM_VERSION=1.150.0
 MAIL=/var/spool/mail/alberto.mamede
 LOADEDMODULES=
 SPYGLASS_HOME=/Tools/synopsys/spyglass/X-2025.06-SP2/SPYGLASS_HOME
 SAED90_PDK=/Tools/PDK/SAED90/PDK_Analog
 ICVALIDATOR_HOME=/Tools/synopsys/icvalidator/X-2025.06-SP2
-MAKE_TERMOUT=/dev/pts/29
-BROWSER=/home/alberto.mamede/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/bin/helpers/browser.sh
+MAKE_TERMOUT=/dev/pts/23
+BROWSER=/home/alberto.mamede/.vscode-server/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d466af/server/bin/helpers/browser.sh
 BASH_FUNC_which%%=() {  ( alias;
  eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot $@
 }
 ICV_HOME_DIR=/Tools/synopsys/icvalidator/X-2025.06-SP2
 XA_HOMEDIR=/Tools/synopsys/xa/X-2025.06-SP2
-GIT_ASKPASS=/home/alberto.mamede/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/extensions/git/dist/askpass.sh
+GIT_ASKPASS=/home/alberto.mamede/.vscode-server/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d466af/server/extensions/git/dist/askpass.sh
 PRIMETIME_HOMEDIR=/Tools/synopsys/prime/X-2025.06-SP2
 FPGA_HOMEDIR=/Tools/synopsys/fpga/W-2025.03
 LC_HOME=/Tools/synopsys/lc/X-2025.06-SP2
@@ -292,7 +293,7 @@ HSP_HOME=/Tools/synopsys/hspice/X-2025.06-SP2-2/hspice
 SELINUX_ROLE_REQUESTED=
 HISTSIZE=1000
 SAED32_28_PDK=/Tools/PDK/SAED32/PDK_Analog
-MAKE_TERMERR=/dev/pts/29
+MAKE_TERMERR=/dev/pts/23
 FUSION_HOMEDIR=/Tools/synopsys/fusioncompiler/X-2025.06-SP3
 LANG=pt_BR.UTF-8
 TERM=xterm-256color
@@ -361,48 +362,48 @@ FLEXLM_BORROWFILE=/home/alberto.mamede/.srv-microeletronica3-borrow.txt
 Runtime command line arguments:
 argv[0]=./build/vcs/minisoc_top_sim
 argv[1]=+ntb_random_seed=random
-argv[2]=+UVM_TESTNAME=minisoc_smoke_test
+argv[2]=+UVM_TESTNAME=minisoc_aes_basic_test
 argv[3]=-l
 argv[4]=build/vcs/logs/vcs_run.log
 **********Message Rewind**************
-283 profile - 100
-          CPU/Mem usage: 0.100 sys,  0.420 user,  470.93M mem
-284 Elapsed time:    0:00:00    Mon Dec 14 10:47:01 2026
-285 User CPU time used: 0 seconds
-286 System CPU time used: 0 seconds
-287 pliAppInit
-288 FSDB_GATE is set.
-289 FSDB_RTL is set.
-290 FSDB_DYNAMIC_ALIAS is enabled.
-291 libnuma.so open fail. libnuma.so: cannot open shared object file: No such file or directory
-292 FSDB NUMA optimize not available.
-293 FSDB_PACKED_MODE is enabled.
-294 FSDB_GATE_PACKED is enabled.
-295 [SC]Init: MemoryConsumed=0.00MB ElapsedTime=0hour 0min. 0sec.
-296 FSDB_REDUCE_VC_MEM is enabled.
-297 Enable Parallel Dumping.
-298 pliAppMiscSet: New Sim Round
-299 pliEntryInit
-300 LIBSSCORE=found /Tools/synopsys/verdi/X-2025.06-SP2/share/PLI/lib/LINUXAMD64/libsscore_vcs202506.so through $NOVAS_HOME setting.
-301 FSDB Dumper for VCS, Release Verdi_X-2025.06-SP2, Linux x86_64/64bit, 11/27/2025
-302 (C) 1996 - 2025 by Synopsys, Inc.
-303 sps_call_fsdbDumpfile_main at 0 : ../tb/minisoc_top_tb.sv(127)
-304 argv[0]: (dump.fsdb)
-305 *Verdi* : Create FSDB file 'dump.fsdb'
-306 [spi_vcs_vd_ppi_create_root]: no upf option
-307 DUMPER_MEMORY_REDUCTION is enabled.
-308 compile option from '/home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/sim/build/vcs/minisoc_top_sim.daidir/vcs_rebuild'.
-309   "vcs '-sverilog' '-full64' '-l' 'build/vcs/logs/vcs_comp.log' '-kdb' '-debug_access+all' '+incdir+../tb/agents/minisoc_clk_agent' '+incdir+../tb/agents/minisoc_rst_agent' '+incdir+../tb/agents/minisoc_mem_agent' '+incdir+../tb/agents/minisoc_spi_agent' '+incdir+../tb/sequences/clk' '+incdir+../tb/sequences/rst' '+incdir+../tb/sequences/mem' '+incdir+../tb/sequences/spi' '+incdir+../tb/sequences/virtual' '+incdir+../tb/env' '+incdir+../tb/env/virtual_sequencer' '+incdir+../tb/env/scoreboard' '+incdir+../tb/env/coverage' '+incdir+../tb/tests' '-timescale=1ns/1ps' '-ntb_opts' 'uvm-1.2' '../../rtl/rtl/minisoc_aes/minisoc_aes_key_exp.sv' '../../rtl/rtl/minisoc_aes/minisoc_aes_dp.sv' '../../rtl/rtl/minisoc_aes/minisoc_aes_top.sv' '../../rtl/rtl/minisoc_mem/minisoc_memory.sv' '../../rtl/rtl/minisoc_pll/minisoc_pll_mock.sv' '../../rtl/rtl/minisoc_spi/minisoc_spi.sv' '../../rtl/rtl/minisoc_top.sv' '../tb/agents/minisoc_clk_agent/clk_if.sv' '../tb/agents/minisoc_rst_agent/rst_if.sv' '../tb/agents/minisoc_mem_agent/mem_if.sv' '../tb/agents/minisoc_spi_agent/spi_if.sv' '../tb/agents/minisoc_clk_agent/clk_agent_pkg.sv' '../tb/agents/minisoc_rst_agent/rst_agent_pkg.sv' '../tb/agents/minisoc_mem_agent/mem_agent_pkg.sv' '../tb/agents/minisoc_spi_agent/spi_agent_pkg.sv' '../tb/env/refmods/mem_refmod/mem_refmod_dpi.sv' '../tb/env/refmods/spi_refmod/spi_refmod_dpi.sv' '../tb/env/scoreboard/minisoc_scoreboard_pkg.sv' '../tb/env/coverage/minisoc_coverage_pkg.sv' '../tb/env/virtual_sequencer/minisoc_virtual_sequencer_pkg.sv' '../tb/env/minisoc_env_pkg.sv' '../tb/sequences/virtual/minisoc_virtual_sequence_pkg.sv' '../tb/tests/minisoc_test_pkg.sv' '../tb/top_assertions.sv' '../tb/minisoc_top_tb.sv' '../tb/env/refmods/mem_refmod/mem_refmod.c' '../tb/env/refmods/spi_refmod/spi_refmod.c' '-o' 'build/vcs/minisoc_top_sim' 2>&1"
-310 DVDI_is_vir_unload_enabled is enable
-311 FSDB_VCS_ENABLE_NATIVE_VC is enable
-312 FSDB_VCS_ENABLE_MEMORY_NATIVE_VC is enabled
-313 sps_call_fsdbDumpvars_vd_main at 0 : ../tb/minisoc_top_tb.sv(128)
-314 argv[0]: (0)
-315 argv[1]: (handle) minisoc_top_tb
-316 *Verdi* : Begin traversing the scope (minisoc_top_tb), layer (0).
-317 *Verdi* : End of traversing.
-318 pliAppHDL_DumpVarComplete traverse var: profile - 
-          CPU/Mem usage: 0.110 sys,  0.430 user,  572.92M mem
+284 profile - 100
+          CPU/Mem usage: 0.080 sys,  0.420 user,  373.01M mem
+285 Elapsed time:    0:00:00    Thu Dec 17 14:33:55 2026
+286 User CPU time used: 0 seconds
+287 System CPU time used: 0 seconds
+288 pliAppInit
+289 FSDB_GATE is set.
+290 FSDB_RTL is set.
+291 FSDB_DYNAMIC_ALIAS is enabled.
+292 libnuma.so open fail. libnuma.so: cannot open shared object file: No such file or directory
+293 FSDB NUMA optimize not available.
+294 FSDB_PACKED_MODE is enabled.
+295 FSDB_GATE_PACKED is enabled.
+296 [SC]Init: MemoryConsumed=0.00MB ElapsedTime=0hour 0min. 0sec.
+297 FSDB_REDUCE_VC_MEM is enabled.
+298 Enable Parallel Dumping.
+299 pliAppMiscSet: New Sim Round
+300 pliEntryInit
+301 LIBSSCORE=found /Tools/synopsys/verdi/X-2025.06-SP2/share/PLI/lib/LINUXAMD64/libsscore_vcs202506.so through $NOVAS_HOME setting.
+302 FSDB Dumper for VCS, Release Verdi_X-2025.06-SP2, Linux x86_64/64bit, 11/27/2025
+303 (C) 1996 - 2025 by Synopsys, Inc.
+304 sps_call_fsdbDumpfile_main at 0 : ../tb/minisoc_top_tb.sv(127)
+305 argv[0]: (dump.fsdb)
+306 *Verdi* : Create FSDB file 'dump.fsdb'
+307 [spi_vcs_vd_ppi_create_root]: no upf option
+308 DUMPER_MEMORY_REDUCTION is enabled.
+309 compile option from '/home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/sim/build/vcs/minisoc_top_sim.daidir/vcs_rebuild'.
+310   "vcs '-sverilog' '-full64' '-l' 'build/vcs/logs/vcs_comp.log' '-kdb' '-debug_access+all' '+incdir+../tb/agents/minisoc_clk_agent' '+incdir+../tb/agents/minisoc_rst_agent' '+incdir+../tb/agents/minisoc_mem_agent' '+incdir+../tb/agents/minisoc_spi_agent' '+incdir+../tb/sequences/clk' '+incdir+../tb/sequences/rst' '+incdir+../tb/sequences/mem' '+incdir+../tb/sequences/spi' '+incdir+../tb/sequences/virtual' '+incdir+../tb/env' '+incdir+../tb/env/virtual_sequencer' '+incdir+../tb/env/scoreboard' '+incdir+../tb/env/coverage' '+incdir+../tb/tests' '+incdir+../tb/env/refmod' '-timescale=1ns/1ps' '-ntb_opts' 'uvm-1.2' '../../rtl/rtl/minisoc_aes/minisoc_aes_key_exp.sv' '../../rtl/rtl/minisoc_aes/minisoc_aes_dp.sv' '../../rtl/rtl/minisoc_aes/minisoc_aes_top.sv' '../../rtl/rtl/minisoc_mem/minisoc_memory.sv' '../../rtl/rtl/minisoc_pll/minisoc_pll_mock.sv' '../../rtl/rtl/minisoc_spi/minisoc_spi.sv' '../../rtl/rtl/minisoc_top.sv' '../tb/agents/minisoc_clk_agent/clk_if.sv' '../tb/agents/minisoc_rst_agent/rst_if.sv' '../tb/agents/minisoc_mem_agent/mem_if.sv' '../tb/agents/minisoc_spi_agent/spi_if.sv' '../tb/agents/minisoc_clk_agent/clk_agent_pkg.sv' '../tb/agents/minisoc_rst_agent/rst_agent_pkg.sv' '../tb/agents/minisoc_mem_agent/mem_agent_pkg.sv' '../tb/agents/minisoc_spi_agent/spi_agent_pkg.sv' '../tb/env/scoreboard/minisoc_scoreboard_pkg.sv' '../tb/env/coverage/minisoc_coverage_pkg.sv' '../tb/env/virtual_sequencer/minisoc_virtual_sequencer_pkg.sv' '../tb/env/minisoc_env_pkg.sv' '../tb/sequences/virtual/minisoc_virtual_sequence_pkg.sv' '../tb/tests/minisoc_test_pkg.sv' '../tb/top_assertions.sv' '../tb/minisoc_top_tb.sv' '../tb/env/refmod/cpp/aes_dpi_wrapper.cpp' '../tb/env/refmod/cpp/aux_aes.cpp' '-CFLAGS' '-std=c++11 -I/home/alberto.mamede/cryptopp_local/include -I../tb/env/refmod/cpp' '/home/alberto.mamede/cryptopp_local/lib/libcryptopp.a' '-o' 'build/vcs/minisoc_top_sim' 2>&1"
+311 DVDI_is_vir_unload_enabled is enable
+312 FSDB_VCS_ENABLE_NATIVE_VC is enable
+313 FSDB_VCS_ENABLE_MEMORY_NATIVE_VC is enabled
+314 sps_call_fsdbDumpvars_vd_main at 0 : ../tb/minisoc_top_tb.sv(128)
+315 argv[0]: (0)
+316 argv[1]: (handle) minisoc_top_tb
+317 *Verdi* : Begin traversing the scope (minisoc_top_tb), layer (0).
+318 *Verdi* : End of traversing.
+319 pliAppHDL_DumpVarComplete traverse var: profile - 
+          CPU/Mem usage: 0.090 sys,  0.420 user,  475.00M mem
                    incr: 0.000 sys,  0.000 user,  11.72M mem
                    accu: 0.000 sys,  0.000 user,  11.72M mem
               accu incr: 0.000 sys,  0.000 user,  11.72M mem
@@ -411,80 +412,80 @@ argv[4]=build/vcs/logs/vcs_run.log
                  incr: 214 var,  192 idcode,  90 callback
                  accu: 214 var,  192 idcode,  90 callback
             accu incr: 214 var,  192 idcode,  90 callback
-319 Idcode  0 - bc1:0  mda:0
-320 Elapsed time:    0:00:01    Mon Dec 14 10:47:02 2026
-321 User CPU time used: 0 seconds
-322 System CPU time used: 0 seconds
-323 pliAppHDL_DumpVarComplete: profile - 
-          CPU/Mem usage: 0.120 sys,  0.430 user,  572.92M mem
-                   incr: 0.010 sys,  0.000 user,  0.00M mem
-                   accu: 0.010 sys,  0.000 user,  11.72M mem
-              accu incr: 0.010 sys,  0.000 user,  0.00M mem
+320 Idcode  0 - bc1:0  mda:0
+321 Elapsed time:    0:00:00    Thu Dec 17 14:33:55 2026
+322 User CPU time used: 0 seconds
+323 System CPU time used: 0 seconds
+324 pliAppHDL_DumpVarComplete: profile - 
+          CPU/Mem usage: 0.090 sys,  0.420 user,  475.00M mem
+                   incr: 0.000 sys,  0.000 user,  0.00M mem
+                   accu: 0.000 sys,  0.000 user,  11.72M mem
+              accu incr: 0.000 sys,  0.000 user,  0.00M mem
 
           Count usage: 214 var,  192 idcode,  90 callback
                  incr: 0 var,  0 idcode,  0 callback
                  accu: 214 var,  192 idcode,  90 callback
             accu incr: 0 var,  0 idcode,  0 callback
-324 Idcode  0 - bc1:0  mda:0
-325 Elapsed time:    0:00:01    Mon Dec 14 10:47:02 2026
-326 User CPU time used: 0 seconds
-327 System CPU time used: 0 seconds
-328 sps_call_fsdbDumpMDA_vd_main at 0 : ../tb/minisoc_top_tb.sv(129)
-329 *Verdi* : Begin traversing the MDAs, layer (0).
-330 *Verdi* : Enable +mda and +packedmda dumping.
-331 *Verdi* : End of traversing the MDAs.
-332 pliAppHDL_DumpVarComplete traverse var: profile - 
-          CPU/Mem usage: 0.120 sys,  0.510 user,  572.92M mem
-                   incr: 0.000 sys,  0.080 user,  0.00M mem
-                   accu: 0.000 sys,  0.080 user,  0.00M mem
-              accu incr: 0.000 sys,  0.080 user,  0.00M mem
+325 Idcode  0 - bc1:0  mda:0
+326 Elapsed time:    0:00:00    Thu Dec 17 14:33:55 2026
+327 User CPU time used: 0 seconds
+328 System CPU time used: 0 seconds
+329 sps_call_fsdbDumpMDA_vd_main at 0 : ../tb/minisoc_top_tb.sv(129)
+330 *Verdi* : Begin traversing the MDAs, layer (0).
+331 *Verdi* : Enable +mda and +packedmda dumping.
+332 *Verdi* : End of traversing the MDAs.
+333 pliAppHDL_DumpVarComplete traverse var: profile - 
+          CPU/Mem usage: 0.100 sys,  0.490 user,  475.00M mem
+                   incr: 0.010 sys,  0.070 user,  0.00M mem
+                   accu: 0.010 sys,  0.070 user,  0.00M mem
+              accu incr: 0.010 sys,  0.070 user,  0.00M mem
 
           Count usage: 1714 var,  192 idcode,  97 callback
                  incr: 1500 var,  0 idcode,  7 callback
                  accu: 1500 var,  0 idcode,  7 callback
             accu incr: 1500 var,  0 idcode,  7 callback
-333 Idcode  0 - bc1:0  mda:1507
-334 Elapsed time:    0:00:01    Mon Dec 14 10:47:02 2026
-335 User CPU time used: 0 seconds
-336 System CPU time used: 0 seconds
-337 pliAppHDL_DumpVarComplete: profile - 
-          CPU/Mem usage: 0.120 sys,  0.510 user,  572.92M mem
+334 Idcode  0 - bc1:0  mda:1507
+335 Elapsed time:    0:00:00    Thu Dec 17 14:33:55 2026
+336 User CPU time used: 0 seconds
+337 System CPU time used: 0 seconds
+338 pliAppHDL_DumpVarComplete: profile - 
+          CPU/Mem usage: 0.100 sys,  0.490 user,  475.00M mem
                    incr: 0.000 sys,  0.000 user,  0.00M mem
-                   accu: 0.000 sys,  0.080 user,  0.00M mem
+                   accu: 0.010 sys,  0.070 user,  0.00M mem
               accu incr: 0.000 sys,  0.000 user,  0.00M mem
 
           Count usage: 1714 var,  192 idcode,  97 callback
                  incr: 0 var,  0 idcode,  0 callback
                  accu: 1500 var,  0 idcode,  7 callback
             accu incr: 0 var,  0 idcode,  0 callback
-338 Idcode  0 - bc1:0  mda:1507
-339 Elapsed time:    0:00:01    Mon Dec 14 10:47:02 2026
-340 User CPU time used: 0 seconds
-341 System CPU time used: 0 seconds
-342 End of simulation at 6140000
-343 Memory usage: 606.478 M
-344 Maximum resident set size: 247 MB
-345 Hard page faults: 0
-346 Soft page faults: 21892
-347 Elapsed time:    0:00:01    Mon Dec 14 10:47:02 2026
-348 User CPU time used: 0 seconds
-349 System CPU time used: 0 seconds
-350 Begin FSDB profile info:
-351 FSDB Writer : bc1(24955) bcn(11211) mtf/stf(0/0)
-FSDB Writer elapsed time : flush(0.089737) io wait(0.000000) theadpool wait(0.000000)
+339 Idcode  0 - bc1:0  mda:1507
+340 Elapsed time:    0:00:00    Thu Dec 17 14:33:55 2026
+341 User CPU time used: 0 seconds
+342 System CPU time used: 0 seconds
+343 End of simulation at 24500000
+344 Memory usage: 584.065 M
+345 Maximum resident set size: 210 MB
+346 Hard page faults: 0
+347 Soft page faults: 20300
+348 Elapsed time:    0:00:01    Thu Dec 17 14:33:56 2026
+349 User CPU time used: 1 seconds
+350 System CPU time used: 0 seconds
+351 Begin FSDB profile info:
+352 FSDB Writer : bc1(99499) bcn(90737) mtf/stf(0/0)
+FSDB Writer elapsed time : flush(0.064528) io wait(0.000000) theadpool wait(0.000000)
 FSDB Writer cpu time : MT Compression : 0
-352 End FSDB profile info
-353 FSDB closed. Name: dump.fsdb Size: 48771
-354 Parallel profile     - ProducerThread:1 ConsumerThread:1 Buffer:64MB
-355                      - BlockUsed:1 Acquire:0 BufferUsed:859408
-356                      - Flush:4 Expand:0 ProducerWait:0 ConsumerWait:0
-357                      - MainProducerTime:0.900269167 TotalConsumerTime:0.000000000
-358                      - ElapsedTime:0.723340000
-359 Producer   0 profile - BlockUsed:2 Acquire:0 BufferUsed:859408
-360 Consumer   0 profile - Affinity:-1 CPUTime:0.000000000 LifeTime:0.000000000 (-nan%)
-361                      - BlockUsed:2 Acquire:0 BufferUsed:859408
-362 SimExit
-363 Elapsed time:    0:00:01    Mon Dec 14 10:47:02 2026
-364 User CPU time used: 0 seconds
-365 System CPU time used: 0 seconds
-366 Sim process exit
+353 End FSDB profile info
+354 FSDB closed. Name: dump.fsdb Size: 154176
+355 Parallel profile     - ProducerThread:1 ConsumerThread:1 Buffer:64MB
+356                      - BlockUsed:4 Acquire:0 BufferUsed:4200329
+357                      - Flush:4 Expand:0 ProducerWait:0 ConsumerWait:1
+358                      - MainProducerTime:1.240673070 TotalConsumerTime:0.033470561
+359                      - ElapsedTime:0.809076000
+360 Producer   0 profile - BlockUsed:4 Acquire:0 BufferUsed:4200329
+361 Consumer   0 profile - Affinity:-1 CPUTime:0.033470561 LifeTime:0.212155548 (0.16%)
+362                      - BlockUsed:4 Acquire:0 BufferUsed:4200329
+363 SimExit
+364 Elapsed time:    0:00:01    Thu Dec 17 14:33:56 2026
+365 User CPU time used: 1 seconds
+366 System CPU time used: 0 seconds
+367 Sim process exit

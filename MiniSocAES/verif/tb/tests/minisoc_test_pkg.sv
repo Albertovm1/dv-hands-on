@@ -14,7 +14,10 @@ package minisoc_test_pkg;
 
 
     `include "uvm_macros.svh"
+
     `include "minisoc_smoke_test.sv"
+    `include "minisoc_aes_basic_test.sv"
+    `include "minisoc_refmod_test.sv"
 
 endpackage
 

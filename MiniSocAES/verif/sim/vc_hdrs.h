@@ -215,21 +215,7 @@ struct	_vcs_dpi_rsrc_msg_struct	{
 
  extern SV_STRING fsdbTransDPI_get_class_str(/* OUTPUT */int *state, /* INPUT */const char* class_var_name, /* INPUT */const char* options);
 
- extern void mem_refmod_init();
-
- extern void mem_refmod_write(/* INPUT */unsigned int addr, /* INPUT */unsigned int data);
-
- extern int mem_refmod_read(/* INPUT */unsigned int addr, /* OUTPUT */unsigned int *expected_data);
-
- extern void spi_ref_init();
-
- extern void spi_ref_reset();
-
- extern void spi_ref_write(/* INPUT */unsigned char addr, /* INPUT */unsigned int data);
-
- extern unsigned int spi_ref_read(/* INPUT */unsigned char addr);
-
- extern unsigned int spi_ref_get_expected(/* INPUT */unsigned char addr);
+ extern void c_aes_process(const /* INPUT */svBitVecVal *key, const /* INPUT */svBitVecVal *iv, const /* INPUT */svBitVecVal *block_in, /* OUTPUT */svBitVecVal *block_out, /* INPUT */int mode, /* INPUT */int is_decrypt);
 void SdisableFork();
 
 #ifdef __cplusplus

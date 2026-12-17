@@ -9,7 +9,7 @@ module minisoc_top_tb;
     import mem_agent_pkg::*;
     import spi_agent_pkg::*;
 
-    import minisoc_scoreboard_pkg::*;
+    //import minisoc_scoreboard_pkg::*;
     import minisoc_env_pkg::*;
 
     // Clock Interface
@@ -119,7 +119,7 @@ module minisoc_top_tb;
         );
 
         // Start UVM Test
-        run_test("minisoc_smoke_test");
+        run_test("minisoc_aes_basic_test");
 
     end
 

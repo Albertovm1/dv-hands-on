@@ -5,6 +5,10 @@ class mem_sequence_basic extends uvm_sequence #(mem_seq_item);
 
     `uvm_object_utils(mem_sequence_basic)
 
+    // Configuration
+    bit        do_write  = 1;
+    bit [9:0]  base_addr = 0;
+
     function new(string name = "mem_sequence_basic");
         super.new(name);
     endfunction
@@ -13,30 +17,58 @@ class mem_sequence_basic extends uvm_sequence #(mem_seq_item);
 
         mem_seq_item req;
 
-        bit [9:0] test_addr = 15;
+        // -------------------------------------------------
+        // WRITE
+        // -------------------------------------------------
 
-        req = mem_seq_item::type_id::create("req");
+        if (do_write) begin
 
-        start_item(req);
+            for (int i = 0; i < 4; i++) begin
 
-        req.op         = mem_seq_item::MEM_WRITE;
-        req.addr       = test_addr;
-        req.wdata      = 120;
-        req.mem_clk_period = 10ns;
+                req = mem_seq_item::type_id::create(
+                    $sformatf("write_req_%0d", i)
+                );
 
-        finish_item(req);
+                start_item(req);
 
-        //-------------------------------------------------
+                req.op = mem_seq_item::MEM_WRITE;
+                req.addr = base_addr + i;
 
-        start_item(req);
+                if (i == 0)
+                    req.wdata = 32'h00000078;
+                else
+                    req.wdata = 32'h00000000;
 
-        req.op   = mem_seq_item::MEM_READ;
-        req.addr = test_addr;
-        req.mem_clk_period = 10ns;
+                req.mem_clk_period = 10ns;
 
-        finish_item(req);
+                finish_item(req);
+
+            end
+
+        end
+
+        // -------------------------------------------------
+        // READ
+        // -------------------------------------------------
+
+        for (int i = 0; i < 4; i++) begin
+
+            req = mem_seq_item::type_id::create(
+                $sformatf("read_req_%0d", i)
+            );
+
+            start_item(req);
+
+            req.op = mem_seq_item::MEM_READ;
+            req.addr = base_addr + i;
+            req.mem_clk_period = 10ns;
+
+            finish_item(req);
+
+        end
 
     endtask
 
 endclass
+
 `endif

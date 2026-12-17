@@ -49,6 +49,9 @@ class mem_monitor extends uvm_monitor;
 
                 item.rdata = vif.mem_o_data;
 
+                `uvm_info("MEM_MONITOR",$sformatf("DUT OUTPUT | ADDR=%03h | DATA=%08h",item.addr, item.rdata),UVM_LOW)
+
+
             end
 
             else begin

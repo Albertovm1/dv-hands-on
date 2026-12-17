@@ -17,7 +17,8 @@ package minisoc_virtual_sequence_pkg;
     import minisoc_virtual_sequencer_pkg::*;
 
     `include "minisoc_virtual_sequence_basic.sv"
-
+    `include "../aes/aes_sequence_basic.sv"
+    `include "minisoc_virtual_aes_sequence_basic.sv"
 endpackage
 
 `endif
