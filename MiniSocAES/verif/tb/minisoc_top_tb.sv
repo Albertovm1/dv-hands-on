@@ -119,7 +119,7 @@ module minisoc_top_tb;
         );
 
         // Start UVM Test
-        run_test("minisoc_aes_basic_test");
+        run_test("minisoc_aes_modes_test");
 
     end
 

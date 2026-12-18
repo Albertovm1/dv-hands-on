@@ -5,3 +5,6 @@
 0 5 alloc 7
 0 3 seq 6
 0 7 param_t 4
+1 13 selected_addr 1
+1 42 ../tb/sequences/spi/spi_sequence_random.sv 2
+1 13 selected_data 3

@@ -16,9 +16,22 @@ package minisoc_virtual_sequence_pkg;
 
     import minisoc_virtual_sequencer_pkg::*;
 
+    // Sequências AES
+    `include "aes_sequence_basic.sv"
+    `include "aes_sequence_multiblock.sv"
+    `include "aes_sequence_modes.sv"
+    `include "aes_sequence_data_patterns.sv"
+    `include "aes_sequence_random.sv"
+
+
     `include "minisoc_virtual_sequence_basic.sv"
-    `include "../aes/aes_sequence_basic.sv"
     `include "minisoc_virtual_aes_sequence_basic.sv"
+    `include "minisoc_virtual_aes_sequence_multiblock.sv"
+    `include "minisoc_virtual_aes_sequence_modes.sv"
+    `include "minisoc_virtual_aes_sequence_data_patterns.sv"
+    `include "minisoc_virtual_aes_sequence_random.sv"
+    `include "minisoc_virtual_aes_sequence_regression.sv"
+
 endpackage
 
 `endif

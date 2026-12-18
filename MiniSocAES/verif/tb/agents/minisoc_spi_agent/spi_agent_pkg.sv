@@ -12,5 +12,8 @@ package spi_agent_pkg;
     `include "spi_agent.sv"
     
     `include "spi_sequence_basic.sv"
+    `include "spi_sequence_boundary.sv"
+    `include "spi_sequence_random.sv"
+    `include "spi_sequence_registers.sv"
 endpackage
 `endif

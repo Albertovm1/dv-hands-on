@@ -1,11 +1,17 @@
 `ifndef MEM_SEQUENCE_MULTIPLE_SV
 `define MEM_SEQUENCE_MULTIPLE_SV
 
-// Escrita e leitura em múltiplos endereços da memória. 
-
 class mem_sequence_multiple extends uvm_sequence #(mem_seq_item);
 
     `uvm_object_utils(mem_sequence_multiple)
+
+    // Configuration
+    bit        do_write  = 1;
+    bit        do_read   = 1;
+    bit [9:0]  base_addr = 10;
+    int unsigned num_words = 4;
+
+    bit [31:0] test_data [1024];
 
     function new(string name = "mem_sequence_multiple");
         super.new(name);
@@ -15,41 +21,55 @@ class mem_sequence_multiple extends uvm_sequence #(mem_seq_item);
 
         mem_seq_item req;
 
-        bit [9:0] test_addr [4] = '{10, 20, 30, 40};
+        if (num_words < 1 || num_words > 1024)
+            `uvm_fatal("MEM_SEQUENCE",
+                $sformatf("Invalid number of words: %0d", num_words))
 
-        bit [31:0] test_data [4] = '{
-            32'h12345678,
-            32'hABCDEF01,
-            32'h87654321,
-            32'h55555555
-        };
+        if (int'(base_addr) + num_words > 1024)
+            `uvm_fatal("MEM_SEQUENCE",
+                "Memory address out of range")
 
-        req = mem_seq_item::type_id::create("req");
+        // WRITE
+        if (do_write) begin
 
-        foreach (test_addr[i]) begin
+            for (int i = 0; i < num_words; i++) begin
 
-            start_item(req);
+                req = mem_seq_item::type_id::create(
+                    $sformatf("write_req_%0d", i)
+                );
 
-            req.op              = mem_seq_item::MEM_WRITE;
-            req.addr            = test_addr[i];
-            req.wdata           = test_data[i];
-            req.mem_clk_period  = 10ns;
+                start_item(req);
 
-            finish_item(req);
+                req.op    = mem_seq_item::MEM_WRITE;
+                req.addr  = base_addr + i;
+                req.wdata = test_data[i];
 
+                req.mem_clk_period = 10ns;
+
+                finish_item(req);
+
+            end
         end
 
-        foreach (test_addr[i]) begin
+        // READ
+        if (do_read) begin
 
-            start_item(req);
+            for (int i = 0; i < num_words; i++) begin
 
-            req.op              = mem_seq_item::MEM_READ;
-            req.addr            = test_addr[i];
-            req.wdata           = '0;
-            req.mem_clk_period  = 10ns;
+                req = mem_seq_item::type_id::create(
+                    $sformatf("read_req_%0d", i)
+                );
 
-            finish_item(req);
+                start_item(req);
 
+                req.op   = mem_seq_item::MEM_READ;
+                req.addr = base_addr + i;
+
+                req.mem_clk_period = 10ns;
+
+                finish_item(req);
+
+            end
         end
 
     endtask

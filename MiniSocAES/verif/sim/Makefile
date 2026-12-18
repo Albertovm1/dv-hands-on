@@ -37,6 +37,7 @@ INC_DIRS = +incdir+$(TB_DIR)/agents/minisoc_clk_agent \
            +incdir+$(TB_DIR)/sequences/mem \
            +incdir+$(TB_DIR)/sequences/spi \
            +incdir+$(TB_DIR)/sequences/virtual \
+           +incdir+$(TB_DIR)/sequences/aes \
            +incdir+$(TB_DIR)/env \
            +incdir+$(TB_DIR)/env/virtual_sequencer \
            +incdir+$(TB_DIR)/env/scoreboard \
@@ -49,7 +50,7 @@ INC_DIRS = +incdir+$(TB_DIR)/agents/minisoc_clk_agent \
 #
 UVM_VERSION  = uvm-1.2
 UVM_SEED     = random
-UVM_TESTNAME = minisoc_aes_basic_test
+UVM_TESTNAME = minisoc_aes_modes_test
 
 #
 # Testbench source files
@@ -71,9 +72,10 @@ TB_FILES = \
     $(TB_DIR)/env/virtual_sequencer/minisoc_virtual_sequencer_pkg.sv \
     \
     $(TB_DIR)/env/minisoc_env_pkg.sv \
+    \
     $(TB_DIR)/sequences/virtual/minisoc_virtual_sequence_pkg.sv \
+    \
     $(TB_DIR)/tests/minisoc_test_pkg.sv
-
 #
 # DPI-C / C++
 #

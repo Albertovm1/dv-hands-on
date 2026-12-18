@@ -1,3 +1,4 @@
+
 `ifndef AES_SEQUENCE_BASIC_SV
 `define AES_SEQUENCE_BASIC_SV
 
@@ -16,49 +17,39 @@ class aes_sequence_basic extends uvm_sequence;
         mem_sequence_basic mem_seq;
         spi_sequence_basic spi_seq;
 
-        // Registradores utilizados para acompanhar o funcionamento
-        // do PLL e do AES.
         bit [31:0] status;
         bit [31:0] pll_status;
 
-        // Evita que o teste fique preso indefinidamente nos polls.
         int timeout;
 
-        // Antes de iniciar a criptografia, precisamos colocar
-        // os dados que o AES ira processar na memoria.
+        // -----------------------------------------------------
+        // 1. PREPARACAO DA MEMORIA
+        // -----------------------------------------------------
 
         `uvm_info("AES_SEQ", "Preparing input memory data", UVM_MEDIUM)
 
         mem_seq = mem_sequence_basic::type_id::create("mem_seq");
 
-        // Habilita a escrita
         mem_seq.do_write = 1;
-
-        // Define o primeiro endereco do bloco de memoria.
         mem_seq.base_addr = 0;
 
         mem_seq.start(p_sequencer.m_mem_sqr);
 
-        `uvm_info("AES_SEQ", "Writing AES key", UVM_MEDIUM)
+        // -----------------------------------------------------
+        // 2. CONFIGURACAO DA INTERFACE SPI
+        // -----------------------------------------------------
 
         spi_seq = spi_sequence_basic::type_id::create("spi_seq");
 
-        // Define que as transacoes SPI serao de escrita.
+        `uvm_info("AES_SEQ", "Configuring AES key", UVM_MEDIUM)
+
         spi_seq.do_read = 0;
 
+        // KEY0 - KEY3
         for (int i = 0; i < 4; i++) begin
 
-            // KEY0 = endereco 0x00
-            // KEY1 = endereco 0x01
-            // KEY2 = endereco 0x02
-            // KEY3 = endereco 0x03
             spi_seq.test_addr = 6'h00 + i;
 
-            // Monta a chave de 128 bits em quatro palavras:
-            // KEY0 = 00010203
-            // KEY1 = 04050607
-            // KEY2 = 08090A0B
-            // KEY3 = 0C0D0E0F
             spi_seq.test_data = 32'h00010203 +
                                 (i * 32'h04040404);
 
@@ -66,163 +57,209 @@ class aes_sequence_basic extends uvm_sequence;
 
         end
 
-        // NUM_BLOCKS (0x0A):
-        // Informa quantos blocos de 128 bits serao processados.
-        // Neste teste, vamos criptografar somente um bloco.
-
-        spi_seq.do_read   = 0;
+        // NUM_BLOCKS = 1
         spi_seq.test_addr = 6'h0A;
         spi_seq.test_data = 32'd1;
 
         spi_seq.start(p_sequencer.m_spi_sqr);
 
-        // AES_CONTROL (0x0B):
-        // Configuracao inicial do AES.
-        // ECB / ENCRYPT / START = 0.
-        // Ou seja, configura a operacao sem iniciar o AES ainda.
+        // -----------------------------------------------------
+        // 3. CONFIGURACAO INICIAL DO AES - ENCRYPTION
+        // -----------------------------------------------------
 
-        spi_seq.do_read   = 0;
+        // AES_CONTROL:
+        // START   = 0
+        // DECRYPT = 0
+        // MODE    = ECB (0)
+
+        spi_seq.do_read = 0;
         spi_seq.test_addr = 6'h0B;
         spi_seq.test_data = 32'h00000000;
 
         spi_seq.start(p_sequencer.m_spi_sqr);
 
-        // SYSTEM_CONTROL (0x0E):
-        // Escreve 0x02 para habilitar o PLL,
-        // mantendo inicialmente o controle da memoria com o USER.
+        // -----------------------------------------------------
+        // 4. HABILITACAO DO PLL
+        // -----------------------------------------------------
 
-        spi_seq.do_read   = 0;
+        // SYSTEM_CONTROL:
+        // PLL_ENABLE = 1
+        // MEM_SEL_AES = 0 (USER)
+
         spi_seq.test_addr = 6'h0E;
         spi_seq.test_data = 32'h00000002;
 
         spi_seq.start(p_sequencer.m_spi_sqr);
-
-        // Antes de iniciar o AES, precisamos garantir
-        // que o PLL terminou sua inicializacao.
-
-        // PLL_STATUS (0x0F):
-        // Bit 0 = PLL_LOCK.
-        // Enquanto esse bit for 0, o PLL ainda nao esta pronto.
 
         `uvm_info("AES_SEQ", "Waiting for PLL lock", UVM_MEDIUM)
 
         timeout = 0;
         pll_status = 0;
 
-        // Realiza leituras SPI ate PLL_LOCK = 1
-        // ou ate atingir o limite de tentativas.
         while (!pll_status[0] && timeout < 1000) begin
 
-            spi_seq.do_read   = 1;
+            spi_seq.do_read = 1;
             spi_seq.test_addr = 6'h0F;
 
-            // Le o registrador PLL_STATUS.
             spi_seq.start(p_sequencer.m_spi_sqr);
 
-            // Recupera o valor recebido pela leitura SPI.
             pll_status = spi_seq.read_data;
 
             timeout++;
 
         end
 
-        // Se o PLL nao ficar locked dentro do limite,
-        // interrompe o teste com erro.
         if (!pll_status[0])
             `uvm_fatal("AES_SEQ", "PLL lock timeout")
 
-        // SYSTEM_CONTROL (0x0E):
-        // Escreve 0x03 para manter o PLL habilitado
-        // e selecionar o AES como dono da memoria.
+        // -----------------------------------------------------
+        // 5. TRANSFERENCIA DA MEMORIA PARA O AES
+        // -----------------------------------------------------
 
-        // O AES precisa controlar a memoria para ler
-        // os dados de entrada e escrever os resultados.
+        // SYSTEM_CONTROL:
+        // PLL_ENABLE = 1
+        // MEM_SEL_AES = 1
 
-        spi_seq.do_read   = 0;
+        spi_seq.do_read = 0;
         spi_seq.test_addr = 6'h0E;
         spi_seq.test_data = 32'h00000003;
 
         spi_seq.start(p_sequencer.m_spi_sqr);
 
-        // AES_CONTROL (0x0B):
-        // Escreve 0x01 para ativar o bit START.
-        // A partir daqui, o DUT inicia o processamento AES.
+        // -----------------------------------------------------
+        // 6. AES ENCRYPTION
+        // -----------------------------------------------------
 
-        `uvm_info("AES_SEQ", "Starting AES operation", UVM_MEDIUM)
+        `uvm_info("AES_SEQ", "Starting AES ENCRYPTION", UVM_MEDIUM)
 
-        spi_seq.do_read   = 0;
+        // AES_CONTROL:
+        // START   = 1
+        // DECRYPT = 0
+        // MODE    = ECB (0)
+
         spi_seq.test_addr = 6'h0B;
         spi_seq.test_data = 32'h00000001;
 
         spi_seq.start(p_sequencer.m_spi_sqr);
 
-        // AES_STATUS (0x0C):
-        //
-        // Bit 0       = BUSY
-        // Bit 1       = DONE
-        // Bit 2       = ERROR
-        // Bits [11:3] = BLOCKS_DONE
-        //
-        // Ficamos lendo o registrador ate DONE = 1.
+        // Aguarda o termino da criptografia.
 
         timeout = 0;
-        status  = 0;
+        status = 0;
 
         while (!status[1] && timeout < 1000) begin
 
-            // Configura uma leitura do AES_STATUS.
-            spi_seq.do_read   = 1;
+            spi_seq.do_read = 1;
             spi_seq.test_addr = 6'h0C;
 
             spi_seq.start(p_sequencer.m_spi_sqr);
 
-            // Guarda o valor retornado pelo registrador.
             status = spi_seq.read_data;
 
             if (status[2])
-                `uvm_fatal("AES_SEQ", "AES reported ERROR")
+                `uvm_fatal("AES_SEQ", "AES ENCRYPTION ERROR")
 
             timeout++;
 
         end
 
-
-        // Se DONE nao foi ativado dentro do limite,
-        // significa que a operacao nao terminou a tempo.
         if (!status[1])
-            `uvm_fatal("AES_SEQ", "AES operation timeout")
+            `uvm_fatal("AES_SEQ", "AES ENCRYPTION timeout")
 
-
-        // Depois de DONE, BUSY deve estar em 0.
         if (status[0])
-            `uvm_fatal("AES_SEQ", "AES still BUSY after DONE")
+            `uvm_fatal("AES_SEQ", "AES still BUSY after ENCRYPTION")
 
-
-        // Confirma que exatamente um bloco foi processado.
         if (status[11:3] != 9'd1)
-            `uvm_fatal("AES_SEQ", "Incorrect BLOCKS_DONE value")
+            `uvm_fatal("AES_SEQ", "Incorrect ENCRYPTION BLOCKS_DONE")
 
-        // A operacao AES terminou.
-        // Agora devolvemos o controle da memoria ao USER
-        // para que o testbench possa ler os dados criptografados.
+        `uvm_info("AES_SEQ", "AES ENCRYPTION completed", UVM_MEDIUM)
 
-        // SYSTEM_CONTROL = 0x02:
-        // PLL habilitado + USER controla a memoria.
+        // -----------------------------------------------------
+        // 7. AES DECRYPTION
+        // -----------------------------------------------------
 
-        spi_seq.do_read   = 0;
+        `uvm_info("AES_SEQ", "Starting AES DECRYPTION", UVM_MEDIUM)
+
+        // IMPORTANTE:
+        // A memoria continua sob controle do AES.
+        // Portanto, o ciphertext produzido anteriormente
+        // permanece disponivel para a descriptografia.
+
+        // AES_CONTROL:
+        // START   = 0
+        // DECRYPT = 1
+        // MODE    = ECB (0)
+
+        spi_seq.do_read = 0;
+        spi_seq.test_addr = 6'h0B;
+        spi_seq.test_data = 32'h00000002;
+
+        spi_seq.start(p_sequencer.m_spi_sqr);
+
+        // Inicia a descriptografia.
+        // START   = 1
+        // DECRYPT = 1
+        // MODE    = ECB (0)
+
+        spi_seq.test_addr = 6'h0B;
+        spi_seq.test_data = 32'h00000003;
+
+        spi_seq.start(p_sequencer.m_spi_sqr);
+
+        // Aguarda o termino da descriptografia.
+
+        timeout = 0;
+        status = 0;
+
+        while (!status[1] && timeout < 1000) begin
+
+            spi_seq.do_read = 1;
+            spi_seq.test_addr = 6'h0C;
+
+            spi_seq.start(p_sequencer.m_spi_sqr);
+
+            status = spi_seq.read_data;
+
+            if (status[2])
+                `uvm_fatal("AES_SEQ", "AES DECRYPTION ERROR")
+
+            timeout++;
+
+        end
+
+        if (!status[1])
+            `uvm_fatal("AES_SEQ", "AES DECRYPTION timeout")
+
+        if (status[0])
+            `uvm_fatal("AES_SEQ", "AES still BUSY after DECRYPTION")
+
+        if (status[11:3] != 9'd1)
+            `uvm_fatal("AES_SEQ", "Incorrect DECRYPTION BLOCKS_DONE")
+
+        `uvm_info("AES_SEQ", "AES DECRYPTION completed", UVM_MEDIUM)
+
+        // -----------------------------------------------------
+        // 8. DEVOLVE A MEMORIA PARA O USER
+        // -----------------------------------------------------
+
+        spi_seq.do_read = 0;
         spi_seq.test_addr = 6'h0E;
         spi_seq.test_data = 32'h00000002;
 
         spi_seq.start(p_sequencer.m_spi_sqr);
 
-        `uvm_info("AES_SEQ", "Reading AES output from memory", UVM_MEDIUM)
+        // -----------------------------------------------------
+        // 9. LEITURA DO RESULTADO FINAL
+        // -----------------------------------------------------
+
+        `uvm_info("AES_SEQ", "Reading decrypted data from memory", UVM_MEDIUM)
 
         mem_seq.do_write = 0;
-
-        // Le os quatro enderecos que contem o resultado AES.
         mem_seq.start(p_sequencer.m_mem_sqr);
 
-        `uvm_info("AES_SEQ", "AES basic sequence completed", UVM_LOW)
+        `uvm_info("AES_SEQ",
+                  "AES ENCRYPTION + DECRYPTION completed",
+                  UVM_LOW)
 
     endtask
 

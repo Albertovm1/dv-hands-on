@@ -1,7 +1,7 @@
-Command: /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/sim/./build/vcs/minisoc_top_sim +ntb_random_seed=random +UVM_TESTNAME=minisoc_aes_basic_test -l build/vcs/logs/vcs_run.log
+Command: /home/alberto.mamede/ci_expert/Hands_on/dv-hands-on/MiniSocAES/verif/sim/./build/vcs/minisoc_top_sim +ntb_random_seed=random +UVM_TESTNAME=minisoc_aes_modes_test -l build/vcs/logs/vcs_run.log
 Chronologic VCS simulator copyright 1991-2025
 Contains Synopsys proprietary information.
-Compiler version X-2025.06-SP2_Full64; Runtime version X-2025.06-SP2_Full64;  Dec 17 14:33 2026
+Compiler version X-2025.06-SP2_Full64; Runtime version X-2025.06-SP2_Full64;  Dec 18 10:08 2026
 
 Warning-[INV-RANDSEED-VAL] Invalid random seed value
   Invalid random seed value passed through command line or environment 
@@ -29,7 +29,7 @@ UVM-1.2.Synopsys
 
       (Specify +UVM_NO_RELNOTES to turn off this notice)
 
-UVM_INFO @ 0: reporter [RNTST] Running test minisoc_aes_basic_test...
+UVM_INFO @ 0: reporter [RNTST] Running test minisoc_aes_modes_test...
 *Verdi* Loading libsscore_vcs202506.so
 FSDB Dumper for VCS, Release Verdi_X-2025.06-SP2, Linux x86_64/64bit, 11/27/2025
 (C) 1996 - 2025 by Synopsys, Inc.
@@ -41,8 +41,8 @@ FSDB Dumper for VCS, Release Verdi_X-2025.06-SP2, Linux x86_64/64bit, 11/27/2025
 *Verdi* : End of traversing the MDAs.
 UVM_INFO ../tb/env/virtual_sequencer/minisoc_virtual_sequencer.sv(45) @ 0: uvm_test_top.env.m_virtual_sequencer [VIRTUAL_SQR] Virtual Sequencer created!
 UVM_INFO ../tb/agents/minisoc_clk_agent/clk_agent.sv(28) @ 0: uvm_test_top.env.clk_agent [CLK_MONITOR] Clock Monitor connected!
-UVM_INFO ../tb/tests/minisoc_aes_basic_test.sv(43) @ 0: uvm_test_top [MINISOC_AES_TEST] Starting MiniSoC AES basic test
-UVM_INFO ../tb/sequences/virtual/minisoc_virtual_aes_sequence_basic.sv(19) @ 0: uvm_test_top.env.m_virtual_sequencer@@virtual_aes_seq [MINISOC_VIRTUAL_AES] Starting MiniSoC AES basic test
+UVM_INFO ../tb/tests/minisoc_aes_modes_test.sv(31) @ 0: uvm_test_top [MINISOC_AES_TEST] Starting MiniSoC AES modes test
+UVM_INFO ../tb/sequences/virtual/minisoc_virtual_aes_sequence_modes.sv(20) @ 0: uvm_test_top.env.m_virtual_sequencer@@virtual_aes_seq [MINISOC_VIRTUAL_AES] Starting MiniSoC AES modes test
 UVM_INFO ../tb/sequences/rst/rst_sequence_multiple.sv(14) @ 0: uvm_test_top.env.rst_agent.sequencer@@rst_seq [RST_MULTIPLE] Starting multiple reset sequence
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_monitor.sv(41) @ 0: uvm_test_top.env.rst_agent.monitor [RST_MON] Reset deasserted
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_driver.sv(26) @ 0: uvm_test_top.env.rst_agent.driver [RST_DRV] Reset asserted
@@ -58,83 +58,157 @@ UVM_INFO ../tb/agents/minisoc_rst_agent/rst_monitor.sv(37) @ 130000: uvm_test_to
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_driver.sv(36) @ 1130000: uvm_test_top.env.rst_agent.driver [RST_DRV] Reset deasserted
 UVM_INFO ../tb/agents/minisoc_rst_agent/rst_monitor.sv(41) @ 1130000: uvm_test_top.env.rst_agent.monitor [RST_MON] Reset deasserted
 UVM_INFO ../tb/sequences/rst/rst_sequence_multiple.sv(25) @ 1140000: uvm_test_top.env.rst_agent.sequencer@@rst_seq [RST_MULTIPLE] Multiple reset sequence completed
-UVM_INFO ../tb/sequences/virtual/minisoc_virtual_aes_sequence_basic.sv(45) @ 1140000: uvm_test_top.env.m_virtual_sequencer@@virtual_aes_seq [MINISOC_VIRTUAL_AES] Starting AES basic sequence
-UVM_INFO ../tb/sequences/clk/../aes/aes_sequence_basic.sv(30) @ 1140000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_SEQ] Preparing input memory data
-UVM_INFO ../tb/env/aes_refmod.sv(196) @ 1145000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM WRITE | ADDR=000 | DATA=00000078
-UVM_INFO ../tb/env/aes_refmod.sv(196) @ 1155000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM WRITE | ADDR=001 | DATA=00000000
-UVM_INFO ../tb/env/aes_refmod.sv(196) @ 1165000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM WRITE | ADDR=002 | DATA=00000000
-UVM_INFO ../tb/env/aes_refmod.sv(196) @ 1175000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM WRITE | ADDR=003 | DATA=00000000
-UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 1190000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=000 | DATA=00000078
-UVM_INFO ../tb/env/aes_refmod.sv(207) @ 1190000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=000 | DATA=00000078
-UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 1200000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=001 | DATA=00000000
-UVM_INFO ../tb/env/aes_refmod.sv(207) @ 1200000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=001 | DATA=00000000
-UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 1210000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=002 | DATA=00000000
-UVM_INFO ../tb/env/aes_refmod.sv(207) @ 1210000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=002 | DATA=00000000
-UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 1220000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=003 | DATA=00000000
-UVM_INFO ../tb/env/aes_refmod.sv(207) @ 1220000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=003 | DATA=00000000
-UVM_INFO ../tb/sequences/clk/../aes/aes_sequence_basic.sv(42) @ 1220000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_SEQ] Writing AES key
-UVM_INFO ../tb/env/aes_refmod.sv(93) @ 2820000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=00 | DATA=00010203
-UVM_INFO ../tb/env/aes_refmod.sv(155) @ 2820000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 00010203000000000000000000000000
-UVM_INFO ../tb/env/aes_refmod.sv(159) @ 2820000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
-UVM_INFO ../tb/env/aes_refmod.sv(93) @ 4480000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=01 | DATA=04050607
-UVM_INFO ../tb/env/aes_refmod.sv(155) @ 4480000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 00010203040506070000000000000000
-UVM_INFO ../tb/env/aes_refmod.sv(159) @ 4480000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
-UVM_INFO ../tb/env/aes_refmod.sv(93) @ 6140000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=02 | DATA=08090a0b
-UVM_INFO ../tb/env/aes_refmod.sv(155) @ 6140000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b00000000
-UVM_INFO ../tb/env/aes_refmod.sv(159) @ 6140000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
-UVM_INFO ../tb/env/aes_refmod.sv(93) @ 7800000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=03 | DATA=0c0d0e0f
-UVM_INFO ../tb/env/aes_refmod.sv(155) @ 7800000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b0c0d0e0f
-UVM_INFO ../tb/env/aes_refmod.sv(159) @ 7800000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
-UVM_INFO ../tb/env/aes_refmod.sv(93) @ 9460000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=0a | DATA=00000001
-UVM_INFO ../tb/env/aes_refmod.sv(124) @ 9460000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] NUM_BLOCKS = 1
-UVM_INFO ../tb/env/aes_refmod.sv(155) @ 9460000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b0c0d0e0f
-UVM_INFO ../tb/env/aes_refmod.sv(159) @ 9460000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
-UVM_INFO ../tb/env/aes_refmod.sv(93) @ 11120000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=0b | DATA=00000000
-UVM_INFO ../tb/env/aes_refmod.sv(138) @ 11120000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] AES_CONTROL = 00000000
-UVM_INFO ../tb/env/aes_refmod.sv(155) @ 11120000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b0c0d0e0f
-UVM_INFO ../tb/env/aes_refmod.sv(159) @ 11120000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
-UVM_INFO ../tb/env/aes_refmod.sv(93) @ 12780000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=0e | DATA=00000002
-UVM_INFO ../tb/env/aes_refmod.sv(155) @ 12780000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b0c0d0e0f
-UVM_INFO ../tb/env/aes_refmod.sv(159) @ 12780000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
-UVM_INFO ../tb/sequences/clk/../aes/aes_sequence_basic.sv(107) @ 12840000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_SEQ] Waiting for PLL lock
-UVM_INFO ../tb/env/aes_refmod.sv(166) @ 16100000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI READ | ADDR=0f | DATA=00000001
-UVM_INFO ../tb/env/aes_refmod.sv(93) @ 17760000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=0e | DATA=00000003
-UVM_INFO ../tb/env/aes_refmod.sv(155) @ 17760000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b0c0d0e0f
-UVM_INFO ../tb/env/aes_refmod.sv(159) @ 17760000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
-UVM_INFO ../tb/sequences/clk/../aes/aes_sequence_basic.sv(151) @ 17820000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_SEQ] Starting AES operation
-UVM_INFO ../tb/env/aes_refmod.sv(93) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=0b | DATA=00000001
-UVM_INFO ../tb/env/aes_refmod.sv(138) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] AES_CONTROL = 00000001
-UVM_INFO ../tb/env/aes_refmod.sv(231) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] START RECEIVED - PROCESSING AES OPERATION
-UVM_INFO ../tb/env/aes_refmod.sv(281) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] KEY        = 000102030405060708090a0b0c0d0e0f
-UVM_INFO ../tb/env/aes_refmod.sv(285) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] IV         = 00000000000000000000000000000000
-UVM_INFO ../tb/env/aes_refmod.sv(289) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] COUNTER    = 0000000000000000
-UVM_INFO ../tb/env/aes_refmod.sv(293) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] NUM_BLOCKS = 1
-UVM_INFO ../tb/env/aes_refmod.sv(297) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MODE       = 0
-UVM_INFO ../tb/env/aes_refmod.sv(301) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] DECRYPT    = 0
-UVM_INFO ../tb/env/aes_refmod.sv(341) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] BLOCK 0 INPUT = 00000078000000000000000000000000
-UVM_INFO ../tb/env/aes_refmod.sv(368) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] BLOCK 0 EXPECTED OUTPUT = 19ca1e06fa1f47b207d069c321450b92
-UVM_INFO ../tb/env/aes_refmod.sv(437) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] BLOCK 0 NEXT STATE = 00000000000000000000000000000000
-UVM_INFO ../tb/env/aes_refmod.sv(450) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] AES REFERENCE MODEL COMPLETED: 1 BLOCK(S) PROCESSED
-UVM_INFO ../tb/env/aes_refmod.sv(155) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b0c0d0e0f
-UVM_INFO ../tb/env/aes_refmod.sv(159) @ 19420000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
-UVM_INFO ../tb/env/aes_refmod.sv(166) @ 22740000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI READ | ADDR=0c | DATA=0000000a
-UVM_INFO ../tb/env/aes_refmod.sv(93) @ 24400000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] SPI WRITE | ADDR=0e | DATA=00000002
-UVM_INFO ../tb/env/aes_refmod.sv(155) @ 24400000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT KEY = 000102030405060708090a0b0c0d0e0f
-UVM_INFO ../tb/env/aes_refmod.sv(159) @ 24400000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] CURRENT IV = 00000000000000000000000000000000
-UVM_INFO ../tb/sequences/clk/../aes/aes_sequence_basic.sv(218) @ 24460000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_SEQ] Reading AES output from memory
-UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 24470000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=000 | DATA=19ca1e06
-UVM_INFO ../tb/env/aes_refmod.sv(207) @ 24470000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=000 | DATA=19ca1e06
-UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 24480000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=001 | DATA=fa1f47b2
-UVM_INFO ../tb/env/aes_refmod.sv(207) @ 24480000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=001 | DATA=fa1f47b2
-UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 24490000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=002 | DATA=07d069c3
-UVM_INFO ../tb/env/aes_refmod.sv(207) @ 24490000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=002 | DATA=07d069c3
-UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(52) @ 24500000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=003 | DATA=21450b92
-UVM_INFO ../tb/env/aes_refmod.sv(207) @ 24500000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] MEM READ | ADDR=003 | DATA=21450b92
-UVM_INFO ../tb/sequences/clk/../aes/aes_sequence_basic.sv(225) @ 24500000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_SEQ] AES basic sequence completed
-UVM_INFO ../tb/sequences/virtual/minisoc_virtual_aes_sequence_basic.sv(57) @ 24500000: uvm_test_top.env.m_virtual_sequencer@@virtual_aes_seq [MINISOC_VIRTUAL_AES] MiniSoC AES basic test completed
-UVM_INFO ../tb/tests/minisoc_aes_basic_test.sv(53) @ 24500000: uvm_test_top [MINISOC_AES_TEST] MiniSoC AES basic test completed
-UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 24500000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 24500000: reporter [UVM/REPORT/CATCHER] 
+UVM_INFO ../tb/sequences/virtual/minisoc_virtual_aes_sequence_modes.sv(46) @ 1140000: uvm_test_top.env.m_virtual_sequencer@@virtual_aes_seq [MINISOC_VIRTUAL_AES] Starting AES modes sequence
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(26) @ 1140000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Starting AES encryption/decryption modes test
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(87) @ 12760000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Testing AES mode 0
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 12765000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=000 | DATA=00000078
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 12775000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=001 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 12785000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=002 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 12795000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=003 | DATA=00000000
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(143) @ 17780000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Starting ENCRYPTION in mode 0
+UVM_INFO ../tb/env/aes_refmod.sv(287) @ 19380000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] ========== AES ENCRYPTION | MODE=0 | BLOCKS=1 ==========
+UVM_INFO ../tb/env/aes_refmod.sv(296) @ 19380000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] KEY=000102030405060708090a0b0c0d0e0f | IV=00000000000000000000000000000000 | COUNTER=0000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(401) @ 19380000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF INPUT  | DIR=ENC | MODE=0 | BLOCK=0 | DATA=00000078000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(415) @ 19380000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF OUTPUT | DIR=ENC | MODE=0 | BLOCK=0 | DATA=19ca1e06fa1f47b207d069c321450b92
+UVM_INFO ../tb/env/aes_refmod.sv(477) @ 19380000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REFERENCE COMPLETED | DIR=ENC | MODE=0 | BLOCKS=1
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(192) @ 22760000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] ENCRYPTION completed in mode 0
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(210) @ 24420000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Starting DECRYPTION in mode 0
+UVM_INFO ../tb/env/aes_refmod.sv(287) @ 26020000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] ========== AES DECRYPTION | MODE=0 | BLOCKS=1 ==========
+UVM_INFO ../tb/env/aes_refmod.sv(296) @ 26020000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] KEY=000102030405060708090a0b0c0d0e0f | IV=00000000000000000000000000000000 | COUNTER=0000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(401) @ 26020000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF INPUT  | DIR=DEC | MODE=0 | BLOCK=0 | DATA=19ca1e06fa1f47b207d069c321450b92
+UVM_INFO ../tb/env/aes_refmod.sv(415) @ 26020000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF OUTPUT | DIR=DEC | MODE=0 | BLOCK=0 | DATA=00000078000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(477) @ 26020000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REFERENCE COMPLETED | DIR=DEC | MODE=0 | BLOCKS=1
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(259) @ 29400000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] DECRYPTION completed in mode 0
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 31070000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=000 | DATA=00000078
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 31080000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=001 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 31090000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=002 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 31100000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=003 | DATA=00000000
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(282) @ 31100000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] AES mode 0 encryption/decryption completed
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(87) @ 31100000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Testing AES mode 1
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 31105000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=000 | DATA=00000078
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 31115000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=001 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 31125000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=002 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 31135000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=003 | DATA=00000000
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(143) @ 36120000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Starting ENCRYPTION in mode 1
+UVM_INFO ../tb/env/aes_refmod.sv(287) @ 37720000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] ========== AES ENCRYPTION | MODE=1 | BLOCKS=1 ==========
+UVM_INFO ../tb/env/aes_refmod.sv(296) @ 37720000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] KEY=000102030405060708090a0b0c0d0e0f | IV=00000000000000000000000000000000 | COUNTER=0000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(401) @ 37720000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF INPUT  | DIR=ENC | MODE=1 | BLOCK=0 | DATA=00000078000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(415) @ 37720000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF OUTPUT | DIR=ENC | MODE=1 | BLOCK=0 | DATA=19ca1e06fa1f47b207d069c321450b92
+UVM_INFO ../tb/env/aes_refmod.sv(477) @ 37720000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REFERENCE COMPLETED | DIR=ENC | MODE=1 | BLOCKS=1
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(192) @ 41100000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] ENCRYPTION completed in mode 1
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(210) @ 42760000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Starting DECRYPTION in mode 1
+UVM_INFO ../tb/env/aes_refmod.sv(287) @ 44360000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] ========== AES DECRYPTION | MODE=1 | BLOCKS=1 ==========
+UVM_INFO ../tb/env/aes_refmod.sv(296) @ 44360000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] KEY=000102030405060708090a0b0c0d0e0f | IV=00000000000000000000000000000000 | COUNTER=0000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(401) @ 44360000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF INPUT  | DIR=DEC | MODE=1 | BLOCK=0 | DATA=19ca1e06fa1f47b207d069c321450b92
+UVM_INFO ../tb/env/aes_refmod.sv(415) @ 44360000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF OUTPUT | DIR=DEC | MODE=1 | BLOCK=0 | DATA=00000078000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(477) @ 44360000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REFERENCE COMPLETED | DIR=DEC | MODE=1 | BLOCKS=1
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(259) @ 47740000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] DECRYPTION completed in mode 1
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 49410000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=000 | DATA=00000078
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 49420000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=001 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 49430000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=002 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 49440000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=003 | DATA=00000000
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(282) @ 49440000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] AES mode 1 encryption/decryption completed
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(87) @ 49440000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Testing AES mode 2
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 49445000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=000 | DATA=00000078
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 49455000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=001 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 49465000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=002 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 49475000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=003 | DATA=00000000
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(143) @ 54460000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Starting ENCRYPTION in mode 2
+UVM_INFO ../tb/env/aes_refmod.sv(287) @ 56060000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] ========== AES ENCRYPTION | MODE=2 | BLOCKS=1 ==========
+UVM_INFO ../tb/env/aes_refmod.sv(296) @ 56060000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] KEY=000102030405060708090a0b0c0d0e0f | IV=00000000000000000000000000000000 | COUNTER=0000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(401) @ 56060000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF INPUT  | DIR=ENC | MODE=2 | BLOCK=0 | DATA=00000078000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(415) @ 56060000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF OUTPUT | DIR=ENC | MODE=2 | BLOCK=0 | DATA=19ca1e06fa1f47b207d069c321450b92
+UVM_INFO ../tb/env/aes_refmod.sv(477) @ 56060000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REFERENCE COMPLETED | DIR=ENC | MODE=2 | BLOCKS=1
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(192) @ 59440000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] ENCRYPTION completed in mode 2
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(210) @ 61100000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Starting DECRYPTION in mode 2
+UVM_INFO ../tb/env/aes_refmod.sv(287) @ 62700000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] ========== AES DECRYPTION | MODE=2 | BLOCKS=1 ==========
+UVM_INFO ../tb/env/aes_refmod.sv(296) @ 62700000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] KEY=000102030405060708090a0b0c0d0e0f | IV=00000000000000000000000000000000 | COUNTER=0000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(401) @ 62700000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF INPUT  | DIR=DEC | MODE=2 | BLOCK=0 | DATA=19ca1e06fa1f47b207d069c321450b92
+UVM_INFO ../tb/env/aes_refmod.sv(415) @ 62700000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF OUTPUT | DIR=DEC | MODE=2 | BLOCK=0 | DATA=00000078000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(477) @ 62700000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REFERENCE COMPLETED | DIR=DEC | MODE=2 | BLOCKS=1
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(259) @ 66080000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] DECRYPTION completed in mode 2
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 67750000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=000 | DATA=00000078
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 67760000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=001 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 67770000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=002 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 67780000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=003 | DATA=00000000
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(282) @ 67780000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] AES mode 2 encryption/decryption completed
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(87) @ 67780000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Testing AES mode 3
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 67785000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=000 | DATA=00000078
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 67795000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=001 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 67805000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=002 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 67815000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=003 | DATA=00000000
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(143) @ 72800000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Starting ENCRYPTION in mode 3
+UVM_INFO ../tb/env/aes_refmod.sv(287) @ 74400000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] ========== AES ENCRYPTION | MODE=3 | BLOCKS=1 ==========
+UVM_INFO ../tb/env/aes_refmod.sv(296) @ 74400000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] KEY=000102030405060708090a0b0c0d0e0f | IV=00000000000000000000000000000000 | COUNTER=0000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(401) @ 74400000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF INPUT  | DIR=ENC | MODE=3 | BLOCK=0 | DATA=00000078000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(415) @ 74400000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF OUTPUT | DIR=ENC | MODE=3 | BLOCK=0 | DATA=c6a13b4f878f5b826f4f8162a1c8d879
+UVM_INFO ../tb/env/aes_refmod.sv(477) @ 74400000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REFERENCE COMPLETED | DIR=ENC | MODE=3 | BLOCKS=1
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(192) @ 77780000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] ENCRYPTION completed in mode 3
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(210) @ 79440000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Starting DECRYPTION in mode 3
+UVM_INFO ../tb/env/aes_refmod.sv(287) @ 81040000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] ========== AES DECRYPTION | MODE=3 | BLOCKS=1 ==========
+UVM_INFO ../tb/env/aes_refmod.sv(296) @ 81040000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] KEY=000102030405060708090a0b0c0d0e0f | IV=00000000000000000000000000000000 | COUNTER=0000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(401) @ 81040000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF INPUT  | DIR=DEC | MODE=3 | BLOCK=0 | DATA=c6a13b4f878f5b826f4f8162a1c8d879
+UVM_INFO ../tb/env/aes_refmod.sv(415) @ 81040000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF OUTPUT | DIR=DEC | MODE=3 | BLOCK=0 | DATA=00000078000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(477) @ 81040000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REFERENCE COMPLETED | DIR=DEC | MODE=3 | BLOCKS=1
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(259) @ 84420000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] DECRYPTION completed in mode 3
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 86090000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=000 | DATA=00000078
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 86100000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=001 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 86110000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=002 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 86120000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=003 | DATA=00000000
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(282) @ 86120000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] AES mode 3 encryption/decryption completed
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(87) @ 86120000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Testing AES mode 4
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 86125000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=000 | DATA=00000078
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 86135000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=001 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 86145000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=002 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 86155000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=003 | DATA=00000000
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(143) @ 91140000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Starting ENCRYPTION in mode 4
+UVM_INFO ../tb/env/aes_refmod.sv(287) @ 92740000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] ========== AES ENCRYPTION | MODE=4 | BLOCKS=1 ==========
+UVM_INFO ../tb/env/aes_refmod.sv(296) @ 92740000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] KEY=000102030405060708090a0b0c0d0e0f | IV=00000000000000000000000000000000 | COUNTER=0000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(401) @ 92740000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF INPUT  | DIR=ENC | MODE=4 | BLOCK=0 | DATA=00000078000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(415) @ 92740000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF OUTPUT | DIR=ENC | MODE=4 | BLOCK=0 | DATA=c6a13b4f878f5b826f4f8162a1c8d879
+UVM_INFO ../tb/env/aes_refmod.sv(477) @ 92740000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REFERENCE COMPLETED | DIR=ENC | MODE=4 | BLOCKS=1
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(192) @ 96120000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] ENCRYPTION completed in mode 4
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(210) @ 97780000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Starting DECRYPTION in mode 4
+UVM_INFO ../tb/env/aes_refmod.sv(287) @ 99380000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] ========== AES DECRYPTION | MODE=4 | BLOCKS=1 ==========
+UVM_INFO ../tb/env/aes_refmod.sv(296) @ 99380000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] KEY=000102030405060708090a0b0c0d0e0f | IV=00000000000000000000000000000000 | COUNTER=0000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(401) @ 99380000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF INPUT  | DIR=DEC | MODE=4 | BLOCK=0 | DATA=c6a13b4f878f5b826f4f8162a1c8d879
+UVM_INFO ../tb/env/aes_refmod.sv(415) @ 99380000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF OUTPUT | DIR=DEC | MODE=4 | BLOCK=0 | DATA=00000078000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(477) @ 99380000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REFERENCE COMPLETED | DIR=DEC | MODE=4 | BLOCKS=1
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(259) @ 102760000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] DECRYPTION completed in mode 4
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 104430000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=000 | DATA=00000078
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 104440000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=001 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 104450000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=002 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 104460000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=003 | DATA=00000000
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(282) @ 104460000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] AES mode 4 encryption/decryption completed
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(87) @ 104460000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Testing AES mode 5
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 104465000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=000 | DATA=00000078
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 104475000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=001 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 104485000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=002 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(41) @ 104495000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | WRITE | ADDR=003 | DATA=00000000
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(143) @ 109480000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Starting ENCRYPTION in mode 5
+UVM_INFO ../tb/env/aes_refmod.sv(287) @ 111080000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] ========== AES ENCRYPTION | MODE=5 | BLOCKS=1 ==========
+UVM_INFO ../tb/env/aes_refmod.sv(296) @ 111080000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] KEY=000102030405060708090a0b0c0d0e0f | IV=00000000000000000000000000000000 | COUNTER=0000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(401) @ 111080000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF INPUT  | DIR=ENC | MODE=5 | BLOCK=0 | DATA=00000078000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(415) @ 111080000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF OUTPUT | DIR=ENC | MODE=5 | BLOCK=0 | DATA=c6a13b4f878f5b826f4f8162a1c8d879
+UVM_INFO ../tb/env/aes_refmod.sv(477) @ 111080000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REFERENCE COMPLETED | DIR=ENC | MODE=5 | BLOCKS=1
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(192) @ 114460000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] ENCRYPTION completed in mode 5
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(210) @ 116120000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] Starting DECRYPTION in mode 5
+UVM_INFO ../tb/env/aes_refmod.sv(287) @ 117720000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] ========== AES DECRYPTION | MODE=5 | BLOCKS=1 ==========
+UVM_INFO ../tb/env/aes_refmod.sv(296) @ 117720000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] KEY=000102030405060708090a0b0c0d0e0f | IV=00000000000000000000000000000000 | COUNTER=0000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(401) @ 117720000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF INPUT  | DIR=DEC | MODE=5 | BLOCK=0 | DATA=c6a13b4f878f5b826f4f8162a1c8d879
+UVM_INFO ../tb/env/aes_refmod.sv(415) @ 117720000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REF OUTPUT | DIR=DEC | MODE=5 | BLOCK=0 | DATA=00000078000000000000000000000000
+UVM_INFO ../tb/env/aes_refmod.sv(477) @ 117720000: uvm_test_top.env.m_aes_refmod [AES_REFMOD] REFERENCE COMPLETED | DIR=DEC | MODE=5 | BLOCKS=1
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(259) @ 121100000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] DECRYPTION completed in mode 5
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 122770000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=000 | DATA=00000078
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 122780000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=001 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 122790000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=002 | DATA=00000000
+UVM_INFO ../tb/agents/minisoc_mem_agent/mem_monitor.sv(54) @ 122800000: uvm_test_top.env.mem_agent.monitor [MEM_MONITOR] DUT OUTPUT | ADDR=003 | DATA=00000000
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(282) @ 122800000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] AES mode 5 encryption/decryption completed
+UVM_INFO ../tb/sequences/aes/aes_sequence_modes.sv(293) @ 122800000: uvm_test_top.env.m_virtual_sequencer@@aes_seq [AES_MODES] AES encryption/decryption modes test completed
+UVM_INFO ../tb/sequences/virtual/minisoc_virtual_aes_sequence_modes.sv(58) @ 122800000: uvm_test_top.env.m_virtual_sequencer@@virtual_aes_seq [MINISOC_VIRTUAL_AES] MiniSoC AES modes test completed
+UVM_INFO ../tb/tests/minisoc_aes_modes_test.sv(41) @ 122800000: uvm_test_top [MINISOC_AES_TEST] MiniSoC AES modes test completed
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 122800000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 122800000: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
 
@@ -145,19 +219,19 @@ Number of caught UVM_FATAL reports   :    0
 Number of caught UVM_ERROR reports   :    0
 Number of caught UVM_WARNING reports :    0
 
-UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 24500000: reporter [UVM/REPORT/SERVER] 
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 122800000: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :   98
+UVM_INFO :  172
 UVM_WARNING :    0
 UVM_ERROR :    0
 UVM_FATAL :    0
 ** Report counts by id
-[AES_REFMOD]    58
-[AES_SEQ]     6
+[AES_MODES]    38
+[AES_REFMOD]    60
 [CLK_MONITOR]     1
-[MEM_MONITOR]     8
+[MEM_MONITOR]    48
 [MINISOC_AES_TEST]     2
 [MINISOC_VIRTUAL_AES]     3
 [RNTST]     1
@@ -170,8 +244,8 @@ UVM_FATAL :    0
 [VIRTUAL_SQR]     1
 
 $finish called from file "/Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_root.svh", line 532.
-$finish at simulation time             24500000
+$finish at simulation time            122800000
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 24500000 ps
-CPU Time:      1.260 seconds;       Data structure size:   0.8Mb
-Thu Dec 17 14:33:56 2026
+Time: 122800000 ps
+CPU Time:      3.410 seconds;       Data structure size:   0.8Mb
+Fri Dec 18 10:08:16 2026

@@ -17,6 +17,8 @@ package minisoc_test_pkg;
 
     `include "minisoc_smoke_test.sv"
     `include "minisoc_aes_basic_test.sv"
+    `include "minisoc_aes_multiblock_test.sv"
+    `include "minisoc_aes_modes_test.sv"
     `include "minisoc_refmod_test.sv"
 
 endpackage

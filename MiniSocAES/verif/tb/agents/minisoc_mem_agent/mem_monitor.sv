@@ -37,6 +37,8 @@ class mem_monitor extends uvm_monitor;
                 item.op    = mem_seq_item::MEM_WRITE;
                 item.addr  = vif.mem_i_addr;
                 item.wdata = vif.mem_i_data;
+
+                `uvm_info("MEM_MONITOR",$sformatf("DUT OUTPUT | WRITE | ADDR=%03h | DATA=%08h",item.addr, item.wdata),UVM_LOW)
                 
             end
 
